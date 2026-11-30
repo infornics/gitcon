@@ -188,7 +188,7 @@ export default function UserAccounts() {
                         href={`https://github.com/${acc.name}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-6 rounded-2xl border flex flex-col gap-4 hover:scale-[1.02] hover:text-primary transition-all duration-300 cursor-pointer text-inherit no-underline"
+                        className="p-6 rounded-2xl border flex flex-col gap-4 hover:border-primary/40 hover:text-primary transition-colors duration-200 cursor-pointer text-inherit no-underline"
                         style={{
                           background: `radial-gradient(circle at top right, color-mix(in oklab, var(--color-primary) 8%, var(--color-surface-2)), var(--color-surface-2))`,
                           borderColor: badge.color + "35",

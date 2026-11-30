@@ -265,7 +265,7 @@ export default function UserLanguages() {
                     return (
                       <div
                         key={i}
-                        className="p-6 rounded-2xl border flex flex-col gap-4 hover:scale-[1.02] transition-all duration-300"
+                        className="p-6 rounded-2xl border flex flex-col gap-4 hover:border-primary/40 transition-colors duration-200"
                         style={{
                           background: `radial-gradient(circle at top right, color-mix(in oklab, ${lang.color || "#ccc"} 10%, var(--color-surface-2)), var(--color-surface-2))`,
                           borderColor: badge.color + "35",
