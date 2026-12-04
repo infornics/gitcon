@@ -507,7 +507,7 @@ export function buildDefaultConfig(profile: ReadmeProfileData): ReadmeConfig {
   const role = profile.bio ? profile.bio.split("\n")[0].slice(0, 60) : "Software Developer & Open Source Contributor";
 
   return {
-    template: "modern",
+    template: "anime-shinobi",
     animeVariant: "boy",
     potterHouse: "gryffindor",
     statsTheme: "dark",
