@@ -861,7 +861,7 @@ export default function UserProfile() {
         ),
         badgeSubtitle:
           stats.current >= 100
-            ? `${stats.current} days streak`
+            ? `${stats.current} ${stats.current === 1 ? "day" : "days"} streak`
             : `${stats.current}/100 days`,
         progress: `${Math.min(stats.current, 100)}/100 days`,
         progressPercent: Math.min(
@@ -1036,7 +1036,7 @@ export default function UserProfile() {
         <div className="page-shell">
           <main className="flex items-center justify-center min-h-[60vh]">
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-red-500 mb-2">Error</h2>
+              <h2 className="text-2xl font-semibold text-neg mb-2">Error</h2>
               <p className="opacity-70">{error}</p>
               <button
                 onClick={() => username && loadData(username, range)}
@@ -1105,7 +1105,7 @@ export default function UserProfile() {
                 <div className="mt-2.5 flex items-center gap-2">
                   <Link
                     href={`/user/${userData?.login}/readme`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/30 hover:bg-primary hover:text-text-inverse transition-all text-xs font-bold shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/30 hover:bg-primary hover:text-text-inverse transition-all text-xs font-semibold shadow-sm"
                     title="Generate GitHub Profile README"
                   >
                     <svg
@@ -1192,7 +1192,7 @@ export default function UserProfile() {
             />
             <div className="kpi">
               <div className="label">Longest streak</div>
-              <strong>{stats.longest} days</strong>
+              <strong>{stats.longest} {stats.longest === 1 ? "day" : "days"}</strong>
               <div className="text-xs opacity-60">
                 {stats.longestStart && stats.longestEnd
                   ? `${new Date(stats.longestStart + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric" })} — ${new Date(stats.longestEnd + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
@@ -1201,7 +1201,7 @@ export default function UserProfile() {
             </div>
             <StatCard
               label="Current streak"
-              value={`${stats.current} days`}
+              value={`${stats.current} ${stats.current === 1 ? "day" : "days"}`}
               subValue="Active now"
             />
             <StatCard
@@ -1230,9 +1230,9 @@ export default function UserProfile() {
                 <strong
                   className={`flex items-center gap-1.5 ${
                     growthRate > 0
-                      ? "text-emerald-500"
+                      ? "text-pos"
                       : growthRate < 0
-                        ? "text-rose-500"
+                        ? "text-neg"
                         : "opacity-60"
                   }`}
                 >
@@ -1471,7 +1471,7 @@ export default function UserProfile() {
                   <h2>Cumulative Growth</h2>
                   <p>Total contributions trend over the past year.</p>
                 </div>
-                <div className="text-primary font-bold">
+                <div className="text-primary font-semibold">
                   {stats.total.toLocaleString()} Total
                 </div>
               </div>
@@ -1644,10 +1644,10 @@ export default function UserProfile() {
                 </div>
                 {peakDay && leastDay && (
                   <div className="text-right">
-                    <div className="text-primary font-bold text-sm">
+                    <div className="text-primary font-semibold text-sm">
                       Peak: {peakDay}s
                     </div>
-                    <div className="text-rose-500 font-bold text-xs mt-0.5">
+                    <div className="text-neg font-semibold text-xs mt-0.5">
                       Low: {leastDay}s
                     </div>
                   </div>
@@ -1776,7 +1776,7 @@ export default function UserProfile() {
                 </div>
                 {peakPeriod && (
                   <div className="text-right">
-                    <div className="text-primary font-bold text-sm">
+                    <div className="text-primary font-semibold text-sm">
                       Peak Period
                     </div>
                     <div className="text-xs opacity-60 mt-0.5">
@@ -1904,7 +1904,7 @@ export default function UserProfile() {
                 </div>
                 {topDays.length > 0 && (
                   <div className="text-right">
-                    <div className="text-primary font-bold text-sm">
+                    <div className="text-primary font-semibold text-sm">
                       {topDaysTotal.toLocaleString()} Commits
                     </div>
                     <div className="text-xs opacity-60 mt-0.5">
@@ -1950,7 +1950,7 @@ export default function UserProfile() {
                             </td>
                             <td>
                               <div className="flex flex-col">
-                                <span className="font-bold text-sm">
+                                <span className="font-semibold text-sm">
                                   {item.formattedDate}
                                 </span>
                                 <span className="font-mono text-xs opacity-50">
@@ -1972,11 +1972,11 @@ export default function UserProfile() {
                                       width: `${item.relativePercent}%`,
                                       background:
                                         rank === 1
-                                          ? "linear-gradient(90deg, var(--color-primary), #ffd700)"
+                                          ? "var(--color-primary)"
                                           : rank === 2
-                                            ? "linear-gradient(90deg, var(--color-primary), #c0c0c0)"
+                                            ? "var(--color-primary)"
                                             : rank === 3
-                                              ? "linear-gradient(90deg, var(--color-primary), #cd7f32)"
+                                              ? "var(--color-primary)"
                                               : "var(--color-primary)",
                                     }}
                                   />
@@ -1987,7 +1987,7 @@ export default function UserProfile() {
                               </div>
                             </td>
                             <td className="text-right">
-                              <span className="font-mono font-bold text-primary text-sm">
+                              <span className="font-mono font-semibold text-primary text-sm">
                                 {item.count.toLocaleString()}
                               </span>
                               <span className="text-xs opacity-50 ml-1 hidden sm:inline">
@@ -2044,7 +2044,7 @@ export default function UserProfile() {
               {languages.length > 0 && (
                 <Link
                   href={`/user/${username}/languages`}
-                  className="btn btn-secondary w-full justify-center mt-6 !min-h-0 !py-2.5 !text-xs font-bold"
+                  className="btn btn-secondary w-full justify-center mt-6 !min-h-0 !py-2.5 !text-xs font-semibold"
                 >
                   View all languages
                 </Link>
@@ -2065,12 +2065,12 @@ export default function UserProfile() {
                     >
                       <div className="flex flex-col min-w-0 flex-1 pr-1">
                         <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                          <strong className="truncate text-sm font-bold max-w-full">
+                          <strong className="truncate text-sm font-semibold max-w-full">
                             {repo.name}
                           </strong>
                           {repo.isPrivate && (
                             <span
-                              className="inline-flex items-center justify-center p-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0 opacity-80 hover:opacity-100 transition-opacity"
+                              className="inline-flex items-center justify-center p-1 rounded-md bg-warn/10 text-warn border border-warn/20 shrink-0 opacity-80 hover:opacity-100 transition-opacity"
                               title="Private repository"
                             >
                               <svg
@@ -2112,7 +2112,7 @@ export default function UserProfile() {
               {repos.length > 0 && (
                 <Link
                   href={`/user/${username}/repositories`}
-                  className="btn btn-secondary w-full justify-center mt-6 !min-h-0 !py-2.5 !text-xs font-bold"
+                  className="btn btn-secondary w-full justify-center mt-6 !min-h-0 !py-2.5 !text-xs font-semibold"
                 >
                   View all repositories
                 </Link>
@@ -2134,8 +2134,8 @@ export default function UserProfile() {
                       className="account-item flex flex-col gap-1.5 hover:text-primary transition-all duration-200 cursor-pointer text-inherit no-underline"
                     >
                       <div className="flex justify-between text-sm">
-                        <span className="font-bold">@{acc.name}</span>
-                        <span className="font-mono text-primary font-bold">
+                        <span className="font-semibold">@{acc.name}</span>
+                        <span className="font-mono text-primary font-semibold">
                           {acc.count} commits
                         </span>
                       </div>
@@ -2158,7 +2158,7 @@ export default function UserProfile() {
               {topAccounts.length > 0 && (
                 <Link
                   href={`/user/${username}/accounts`}
-                  className="btn btn-secondary w-full justify-center mt-6 !min-h-0 !py-2.5 !text-xs font-bold"
+                  className="btn btn-secondary w-full justify-center mt-6 !min-h-0 !py-2.5 !text-xs font-semibold"
                 >
                   View all contributed accounts
                 </Link>
@@ -2174,7 +2174,7 @@ export default function UserProfile() {
               <div className="habit-stat-grid mt-4">
                 <div className="habit-stat-box">
                   <span className="text-xs opacity-60">Active Ratio</span>
-                  <strong className="text-base font-mono text-primary font-bold">
+                  <strong className="text-base font-mono text-primary font-semibold">
                     {consistencyStats.activeRatio.toFixed(1)}%
                   </strong>
                   <span className="text-[11px] opacity-50">
@@ -2184,7 +2184,7 @@ export default function UserProfile() {
 
                 <div className="habit-stat-box">
                   <span className="text-xs opacity-60">Rest Days</span>
-                  <strong className="text-base font-mono font-bold">
+                  <strong className="text-base font-mono font-semibold">
                     {consistencyStats.restDays}
                   </strong>
                   <span className="text-[11px] opacity-50">Zero-commit days</span>
@@ -2192,7 +2192,7 @@ export default function UserProfile() {
 
                 <div className="habit-stat-box full-width">
                   <span className="text-xs opacity-60">Active Day Avg</span>
-                  <strong className="text-base font-mono font-bold">
+                  <strong className="text-base font-mono font-semibold">
                     {consistencyStats.activeAverage.toFixed(1)}
                   </strong>
                   <span className="text-[11px] opacity-50">Commits / active day</span>
@@ -2201,7 +2201,7 @@ export default function UserProfile() {
 
               <div className="weekday-split-wrap">
                 <div className="flex justify-between items-center text-xs mb-2">
-                  <span className="font-bold">Weekday vs. Weekend Split</span>
+                  <span className="font-semibold">Weekday vs. Weekend Split</span>
                   <span className="font-mono opacity-60">
                     {consistencyStats.weekdayPercent.toFixed(0)}% / {consistencyStats.weekendPercent.toFixed(0)}%
                   </span>
@@ -2244,11 +2244,11 @@ export default function UserProfile() {
                 {monthlyBreakdown.map((m) => (
                   <div key={m.monthKey} className="month-item">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold flex items-center gap-1.5">
+                      <span className="font-semibold flex items-center gap-1.5">
                         {m.label}
                         {m.isPeak && (
                           <span
-                            className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 font-bold"
+                            className="text-[10px] px-1.5 py-0.2 rounded bg-warn/15 text-warn border border-warn/30 font-semibold"
                             title="Peak contribution month"
                           >
                             PEAK
@@ -2256,7 +2256,7 @@ export default function UserProfile() {
                         )}
                       </span>
                       <div className="flex items-center gap-2 font-mono">
-                        <span className="font-bold text-primary">
+                        <span className="font-semibold text-primary">
                           {m.count.toLocaleString()}
                         </span>
                         <span className="opacity-50 text-[11px]">
@@ -2267,7 +2267,7 @@ export default function UserProfile() {
                     <div className="h-2 rounded-full bg-surface-offset overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          m.isPeak ? "bg-amber-400" : "bg-primary"
+                          m.isPeak ? "bg-warn" : "bg-primary"
                         }`}
                         style={{ width: `${m.percent}%` }}
                       />
@@ -2299,7 +2299,7 @@ export default function UserProfile() {
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{
-            background: "rgba(0, 0, 0, 0.72)",
+            background: "var(--color-scrim)",
             backdropFilter: "blur(8px)",
           }}
           onClick={() => setSelectedAchievement(null)}
@@ -2319,10 +2319,10 @@ export default function UserProfile() {
                   {renderAchievementIcon(selectedAchievement.iconType, 22)}
                 </div>
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-primary">
+                  <span className="text-[11px] font-semibold text-primary">
                     {selectedAchievement.rewardCategory}
                   </span>
-                  <h3 className="text-xl font-bold leading-snug">
+                  <h3 className="text-xl font-semibold leading-snug">
                     {selectedAchievement.title}
                   </h3>
                 </div>
@@ -2345,16 +2345,16 @@ export default function UserProfile() {
 
               <div className="achievement-status-banner mb-6">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-bold">
+                  <span className="text-xs font-semibold">
                     {selectedAchievement.unlocked
                       ? "Milestone Completed"
                       : "Current Progress"}
                   </span>
                   <span
-                    className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-full ${
                       selectedAchievement.unlocked
-                        ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-                        : "bg-amber-500/15 text-amber-400 border border-amber-500/30"
+                        ? "bg-pos/15 text-pos border border-pos/30"
+                        : "bg-warn/15 text-warn border border-warn/30"
                     }`}
                   >
                     {selectedAchievement.unlocked
@@ -2366,7 +2366,7 @@ export default function UserProfile() {
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       selectedAchievement.unlocked
-                        ? "bg-emerald-500"
+                        ? "bg-pos"
                         : "bg-primary"
                     }`}
                     style={{
@@ -2377,20 +2377,20 @@ export default function UserProfile() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-xl bg-surface-offset/50 border border-white/5">
+                <div className="p-3.5 rounded-xl bg-surface-offset/50 border border-line">
                   <span className="text-xs opacity-60 block mb-1">
                     {selectedAchievement.metricLabel}
                   </span>
-                  <strong className="text-sm font-mono font-bold text-primary">
+                  <strong className="text-sm font-mono font-semibold text-primary">
                     {selectedAchievement.currentValue}
                   </strong>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-surface-offset/50 border border-white/5">
+                <div className="p-3.5 rounded-xl bg-surface-offset/50 border border-line">
                   <span className="text-xs opacity-60 block mb-1">
                     Required Goal
                   </span>
-                  <strong className="text-sm font-mono font-bold">
+                  <strong className="text-sm font-mono font-semibold">
                     {selectedAchievement.targetValue}
                   </strong>
                 </div>
@@ -2401,7 +2401,7 @@ export default function UserProfile() {
                   <span className="text-xs font-semibold text-primary">
                     Times Gained
                   </span>
-                  <span className="text-sm font-mono font-extrabold text-primary">
+                  <span className="text-sm font-mono font-semibold text-primary">
                     {selectedAchievement.timesGained}x
                   </span>
                 </div>
@@ -2413,7 +2413,7 @@ export default function UserProfile() {
               <button
                 type="button"
                 onClick={() => setSelectedAchievement(null)}
-                className="btn btn-secondary w-full justify-center text-xs font-bold !py-2.5"
+                className="btn btn-secondary w-full justify-center text-xs font-semibold !py-2.5"
               >
                 Close
               </button>

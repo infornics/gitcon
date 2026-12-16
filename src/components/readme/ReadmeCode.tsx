@@ -25,9 +25,9 @@ export function ReadmeCode({ markdown, username, onMarkdownChange }: ReadmeCodeP
   const charCount = markdown.length;
 
   return (
-    <div className="flex flex-col h-full rounded-2xl overflow-hidden border border-white/10 bg-surface">
+    <div className="flex flex-col h-full rounded-2xl overflow-hidden border border-line bg-surface">
       {/* Code Toolbar */}
-      <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-surface-2/60 flex-wrap gap-2">
+      <div className="flex items-center justify-between px-5 py-3 border-b border-line bg-surface-2/60 flex-wrap gap-2">
         <div className="flex items-center gap-3 text-xs text-text-muted font-mono">
           <span className="font-semibold text-text">README.md</span>
           <span>•</span>
@@ -41,12 +41,12 @@ export function ReadmeCode({ markdown, username, onMarkdownChange }: ReadmeCodeP
             onClick={handleCopy}
             className={`btn !min-h-0 !py-1.5 !px-3.5 text-xs font-semibold rounded-lg transition-all ${
               copied
-                ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"
-                : "bg-surface-offset hover:bg-white/10 text-text border border-white/10"
+                ? "bg-pos/20 text-pos border border-pos/40"
+                : "bg-surface-offset hover:bg-surface-offset text-text border border-line"
             }`}
             title="Copy entire markdown to clipboard"
           >
-            {copied ? <HiCheck className="w-4 h-4 text-emerald-400" /> : <HiClipboardDocument className="w-4 h-4" />}
+            {copied ? <HiCheck className="w-4 h-4 text-pos" /> : <HiClipboardDocument className="w-4 h-4" />}
             <span>{copied ? "Copied!" : "Copy Code"}</span>
           </button>
 

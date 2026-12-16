@@ -114,7 +114,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
   return (
     <div className="readme-studio-page h-full flex flex-col min-h-0 space-y-2 pb-1">
       {/* Top Row: User Search + User Profile Status + Action Tools */}
-      <div className="flex items-center justify-between flex-wrap gap-2.5 shrink-0 bg-surface/80 p-2 sm:p-2.5 rounded-xl border border-white/10 shadow-md backdrop-blur-md">
+      <div className="flex items-center justify-between flex-wrap gap-2.5 shrink-0 bg-surface/80 p-2 sm:p-2.5 rounded-xl border border-line shadow-md ">
         {/* Left: Username Search Input & Generate button */}
         <div className="flex items-center gap-2 flex-1 max-w-xl">
           {backHref && (
@@ -128,7 +128,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
 
           <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 flex-1">
             <div className="relative flex-1">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted font-mono font-bold text-xs">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted font-mono font-semibold text-xs">
                 @
               </span>
               <input
@@ -136,13 +136,13 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
                 value={usernameInput}
                 onChange={(e) => setUsernameInput(e.target.value)}
                 placeholder="Enter GitHub username..."
-                className="w-full pl-7 pr-3 py-1.5 rounded-lg bg-surface-2 border border-white/10 text-text text-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all font-mono"
+                className="w-full pl-7 pr-3 py-1.5 rounded-lg bg-surface-2 border border-line text-text text-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all font-mono"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 shrink-0 bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40 shadow-[0_2px_12px_rgba(88,170,176,0.18)] hover:from-primary/35 hover:to-primary/20 hover:border-primary/60 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 shrink-0 bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40  hover:bg-primary/15 hover:border-primary/60 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <HiArrowPath className="w-3.5 h-3.5 animate-spin" />
@@ -164,7 +164,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
                     setUsernameInput(user);
                     setCurrentUsername(user);
                   }}
-                  className="px-1.5 py-0.5 rounded bg-surface-2 hover:bg-surface-offset text-text-muted hover:text-text border border-white/5 transition-colors shrink-0 font-mono text-[10px]"
+                  className="px-1.5 py-0.5 rounded bg-surface-2 hover:bg-surface-offset text-text-muted hover:text-text border border-line transition-colors shrink-0 font-mono text-[10px]"
                 >
                   @{user}
                 </button>
@@ -176,7 +176,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
         {/* Right: Loaded Profile Snapshot Pill + How to Use button */}
         <div className="flex items-center gap-2 shrink-0">
           {profileData && (
-            <div className="flex items-center gap-2.5 bg-surface-2/80 px-3 py-1 rounded-lg border border-white/5">
+            <div className="flex items-center gap-2.5 bg-surface-2/80 px-3 py-1 rounded-lg border border-line">
               {profileData.avatarUrl && (
                 <img
                   src={profileData.avatarUrl}
@@ -186,7 +186,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
               )}
               <div className="text-left">
                 <div className="flex items-center gap-1.5 leading-none">
-                  <strong className="text-xs font-bold text-text">{profileData.name}</strong>
+                  <strong className="text-xs font-semibold text-text">{profileData.name}</strong>
                   <span className="text-[10px] text-text-muted">(@{profileData.username})</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-[10px] text-text-muted mt-0.5 leading-none">
@@ -196,7 +196,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
                   {profileData.contributionsStats.totalContributions > 0 && (
                     <>
                       <span>•</span>
-                      <span className="text-primary font-bold">
+                      <span className="text-primary font-semibold">
                         {profileData.contributionsStats.totalContributions.toLocaleString()} Contributions
                       </span>
                     </>
@@ -208,7 +208,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
 
           <button
             onClick={() => setIsHowToModalOpen(true)}
-            className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs font-bold inline-flex items-center gap-1.5 hover:border-white/30"
+            className="btn btn-secondary !min-h-0 !py-1.5 !px-3 text-xs font-semibold inline-flex items-center gap-1.5 hover:border-line-strong"
             title="Step-by-step guide to add to GitHub"
           >
             <HiQuestionMarkCircle className="w-3.5 h-3.5 text-primary" />
@@ -219,11 +219,11 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
 
       {/* Error display */}
       {error && (
-        <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center justify-between shrink-0">
+        <div className="p-2.5 rounded-lg bg-neg/10 border border-neg/30 text-neg text-xs flex items-center justify-between shrink-0">
           <span>{error}</span>
           <button
             onClick={() => loadProfile(currentUsername)}
-            className="font-bold underline hover:no-underline ml-4 cursor-pointer"
+            className="font-semibold underline hover:no-underline ml-4 cursor-pointer"
           >
             Retry
           </button>
@@ -235,7 +235,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
         {/* Left Column: Customizer Controls (5 cols) */}
         <div className="lg:col-span-5 w-full h-full min-h-0 flex flex-col overflow-hidden">
           {loading && !profileData ? (
-            <div className="p-16 text-center rounded-2xl bg-surface border border-white/10 space-y-3 h-full flex flex-col items-center justify-center">
+            <div className="p-16 text-center rounded-2xl bg-surface border border-line space-y-3 h-full flex flex-col items-center justify-center">
               <HiArrowPath className="w-8 h-8 text-primary animate-spin mx-auto" />
               <p className="text-xs font-semibold text-text-muted">
                 Fetching GitHub activity & profile insights...
@@ -248,7 +248,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
               onChange={handleConfigChange}
             />
           ) : (
-            <div className="p-16 text-center rounded-2xl bg-surface border border-white/10 text-xs text-text-muted h-full flex items-center justify-center">
+            <div className="p-16 text-center rounded-2xl bg-surface border border-line text-xs text-text-muted h-full flex items-center justify-center">
               Enter a GitHub username above to start customizing.
             </div>
           )}
@@ -257,23 +257,23 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
         {/* Right Column: Studio Live Preview & Code (7 cols) */}
         <div className="lg:col-span-7 w-full h-full min-h-0 flex flex-col gap-3">
           {/* Studio Viewer Controls & Mockup Header */}
-          <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface border border-white/10 flex-wrap gap-2 shadow-sm shrink-0">
+          <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-surface border border-line flex-wrap gap-2 shadow-sm shrink-0">
             <div className="flex items-center gap-3">
               {/* macOS / Window dots */}
               <div className="flex items-center gap-1.5 opacity-60 hidden sm:flex">
-                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                <span className="w-3 h-3 rounded-full bg-neg/80" />
+                <span className="w-3 h-3 rounded-full bg-warn/80" />
+                <span className="w-3 h-3 rounded-full bg-pos/80" />
               </div>
 
               {/* Segmented Mode Switcher */}
-              <div className="flex items-center gap-1 p-0.5 rounded-xl bg-surface-2 border border-white/5">
+              <div className="flex items-center gap-1 p-0.5 rounded-xl bg-surface-2 border border-line">
                 <button
                   type="button"
                   onClick={() => setViewMode("preview")}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
                     viewMode === "preview"
-                      ? "bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40 shadow-[0_2px_12px_rgba(88,170,176,0.18)] font-bold"
+                      ? "bg-primary/10 text-primary border border-primary/40 font-medium"
                       : "text-text-muted hover:text-text border border-transparent"
                   }`}
                 >
@@ -286,7 +286,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
                   onClick={() => setViewMode("code")}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
                     viewMode === "code"
-                      ? "bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40 shadow-[0_2px_12px_rgba(88,170,176,0.18)] font-bold"
+                      ? "bg-primary/10 text-primary border border-primary/40 font-medium"
                       : "text-text-muted hover:text-text border border-transparent"
                   }`}
                 >
@@ -303,21 +303,21 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
               <button
                 onClick={handleCopy}
                 disabled={loading || !generatedMarkdown}
-                className={`!min-h-0 !py-1.5 !px-3 text-xs font-bold inline-flex items-center gap-1.5 transition-all duration-200 rounded-xl cursor-pointer disabled:opacity-50 ${
+                className={`!min-h-0 !py-1.5 !px-3 text-xs font-semibold inline-flex items-center gap-1.5 transition-all duration-200 rounded-xl cursor-pointer disabled:opacity-50 ${
                   copied
-                    ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_2px_12px_rgba(16,185,129,0.2)]"
-                    : "bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40 shadow-[0_2px_12px_rgba(88,170,176,0.18)] hover:from-primary/35 hover:to-primary/20 hover:border-primary/60"
+                    ? "bg-pos/20 text-pos border border-pos/40 "
+                    : "bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40  hover:bg-primary/15 hover:border-primary/60"
                 }`}
                 title="Copy Markdown"
               >
-                {copied ? <HiCheck className="w-3.5 h-3.5 text-emerald-400" /> : <HiClipboardDocument className="w-3.5 h-3.5" />}
+                {copied ? <HiCheck className="w-3.5 h-3.5 text-pos" /> : <HiClipboardDocument className="w-3.5 h-3.5" />}
                 <span>{copied ? "Copied!" : "Copy"}</span>
               </button>
 
               <button
                 onClick={handleDownload}
                 disabled={loading || !generatedMarkdown}
-                className="btn btn-secondary !min-h-0 !py-1 !px-2 text-xs font-bold inline-flex items-center gap-1 hover:border-white/30"
+                className="btn btn-secondary !min-h-0 !py-1 !px-2 text-xs font-semibold inline-flex items-center gap-1 hover:border-line-strong"
                 title="Download README.md"
               >
                 <HiArrowDownTray className="w-3.5 h-3.5" />
@@ -326,7 +326,7 @@ export function ReadmeStudio({ initialUsername = "rachit-bharadwaj", backHref }:
           </div>
 
           {/* Viewer Card */}
-          <div className="rounded-2xl border border-white/10 bg-surface shadow-2xl overflow-hidden flex-1 min-h-0 flex flex-col backdrop-blur-xl">
+          <div className="rounded-2xl border border-line bg-surface shadow-2xl overflow-hidden flex-1 min-h-0 flex flex-col ">
             {loading ? (
               <div className="p-20 text-center space-y-4 m-auto">
                 <HiArrowPath className="w-8 h-8 text-primary animate-spin mx-auto" />

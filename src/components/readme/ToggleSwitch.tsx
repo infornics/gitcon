@@ -27,8 +27,8 @@ export function ToggleSwitch({
         isSm ? "h-5 w-9" : "h-6 w-11"
       } ${
         checked
-          ? "bg-primary shadow-[0_0_12px_rgba(88,170,176,0.35)]"
-          : "bg-surface-offset hover:bg-white/20 border border-white/5"
+          ? "bg-primary "
+          : "bg-surface-offset hover:bg-surface-offset border border-line"
       } ${disabled ? "opacity-40 cursor-not-allowed" : ""}`}
     >
       <span

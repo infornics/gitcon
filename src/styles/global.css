@@ -1,20 +1,40 @@
 @import "tailwindcss";
 
+/*
+  Gitcon design system
+  Character: precise, calm, a little warm.
+  World: the contribution graph at night, five cell steps from empty to full.
+  Accent: brand teal, used for the primary action, selection and one key figure.
+*/
+
 @theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@theme inline {
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
   --color-primary-highlight: var(--color-primary-highlight);
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);
+  --color-surface-1: var(--color-surface);
   --color-surface-2: var(--color-surface-2);
   --color-surface-offset: var(--color-surface-offset);
   --color-border: var(--color-border);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-sunken: var(--color-sunken);
+  --color-scrim: var(--color-scrim);
   --color-text: var(--color-text);
   --color-text-muted: var(--color-text-muted);
+  --color-text-faint: var(--color-text-faint);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-pos: var(--color-success);
+  --color-neg: var(--color-error);
+  --color-warn: var(--color-warning);
 }
 
-@import "./tracker.css";
-
-button {
-  cursor: pointer;
-}
+@import "./design.css";
+@import "./markdown.css";

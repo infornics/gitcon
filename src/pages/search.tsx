@@ -58,7 +58,13 @@ export default function SearchPage() {
   const totalPages = Math.min(Math.ceil(currentTotal / 10), 100);
 
   return (
-    <main className="py-8">
+    <main>
+      <div className="page-hero" style={{ paddingBottom: "var(--space-8)" }}>
+        <div className="eyebrow">Search</div>
+        <h1 className="page-title" style={{ marginTop: "var(--space-3)" }}>
+          Results for <span className="font-mono text-primary">{query}</span>
+        </h1>
+      </div>
       <section className="panel leaderboard-panel">
         {/* Tabs & Controls Header */}
         <div className="panel-head flex justify-between items-center flex-wrap gap-4">
@@ -68,10 +74,10 @@ export default function SearchPage() {
                 setActiveTab("users");
                 setPage(1);
               }}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all flex items-center gap-2 border ${
+              className={`h-9 px-3.5 rounded-lg text-sm transition-colors flex items-center gap-2 ${
                 activeTab === "users"
-                  ? "bg-primary-highlight text-primary border-primary/30 shadow-sm"
-                  : "bg-surface-2 text-text-muted hover:text-text border-white/5 hover:border-white/10"
+                  ? "bg-surface-offset text-text"
+                  : "text-text-muted hover:text-text hover:bg-surface-2"
               }`}
             >
               <svg
@@ -80,7 +86,7 @@ export default function SearchPage() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.5"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -89,10 +95,8 @@ export default function SearchPage() {
               </svg>
               <span>Users</span>
               {userResults && (
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                  activeTab === "users"
-                    ? "bg-primary/15 text-primary"
-                    : "bg-surface-offset text-text-muted"
+                <span className={`text-xs font-mono ${
+                  activeTab === "users" ? "text-primary" : "text-text-faint"
                 }`}>
                   {userResults.total_count.toLocaleString()}
                 </span>
@@ -104,10 +108,10 @@ export default function SearchPage() {
                 setActiveTab("repos");
                 setPage(1);
               }}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all flex items-center gap-2 border ${
+              className={`h-9 px-3.5 rounded-lg text-sm transition-colors flex items-center gap-2 ${
                 activeTab === "repos"
-                  ? "bg-primary-highlight text-primary border-primary/30 shadow-sm"
-                  : "bg-surface-2 text-text-muted hover:text-text border-white/5 hover:border-white/10"
+                  ? "bg-surface-offset text-text"
+                  : "text-text-muted hover:text-text hover:bg-surface-2"
               }`}
             >
               <svg
@@ -116,7 +120,7 @@ export default function SearchPage() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.5"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -126,10 +130,8 @@ export default function SearchPage() {
               </svg>
               <span>Repositories</span>
               {repoResults && (
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                  activeTab === "repos"
-                    ? "bg-primary/15 text-primary"
-                    : "bg-surface-offset text-text-muted"
+                <span className={`text-xs font-mono ${
+                  activeTab === "repos" ? "text-primary" : "text-text-faint"
                 }`}>
                   {repoResults.total_count.toLocaleString()}
                 </span>
@@ -138,7 +140,7 @@ export default function SearchPage() {
           </div>
 
           {currentTotal > 0 && (
-            <div className="text-xs opacity-60 font-mono">
+            <div className="text-xs text-text-faint font-mono">
               Showing {(page - 1) * 10 + 1}–{Math.min(page * 10, currentTotal)}{" "}
               of {currentTotal.toLocaleString()} results
             </div>
@@ -147,7 +149,7 @@ export default function SearchPage() {
 
         {/* Error State */}
         {error && (
-          <div className="p-6 text-center text-rose-500">
+          <div className="p-6 text-center text-neg">
             <p className="font-semibold">{error}</p>
           </div>
         )}
@@ -169,7 +171,7 @@ export default function SearchPage() {
               <tbody>
                 {[1, 2, 3, 4, 5].map((i) => (
                   <tr key={i}>
-                    <td className="text-center font-mono opacity-50 font-bold">
+                    <td className="text-center font-mono opacity-50 font-semibold">
                       <div className="skeleton h-6 w-8 mx-auto rounded" />
                     </td>
                     <td>
@@ -227,7 +229,7 @@ export default function SearchPage() {
                             (window.location.href = `/user/${user.login}`)
                           }
                         >
-                          <td className="text-center font-mono opacity-60 font-bold text-sm">
+                          <td className="text-center font-mono opacity-60 font-semibold text-sm">
                             {rowNum}
                           </td>
                           <td>
@@ -235,10 +237,10 @@ export default function SearchPage() {
                               <img
                                 src={user.avatar_url}
                                 alt={user.login}
-                                className="w-10 h-10 rounded-full border border-white/5 shrink-0"
+                                className="w-10 h-10 rounded-full border border-line shrink-0"
                               />
                               <div>
-                                <div className="font-bold">
+                                <div className="font-semibold">
                                   {user.name || user.login}
                                 </div>
                                 <div className="text-xs opacity-60">
@@ -247,7 +249,7 @@ export default function SearchPage() {
                               </div>
                             </div>
                           </td>
-                          <td className="!text-center font-mono font-bold text-primary">
+                          <td className="!text-center font-mono font-semibold text-primary">
                             {(user.totalContributions || 0).toLocaleString()}
                           </td>
                           <td className="!text-center font-mono">
@@ -256,7 +258,7 @@ export default function SearchPage() {
                           <td className="!text-center font-mono">
                             {user.currentStreak || 0} days
                           </td>
-                          <td className="!text-center font-mono font-bold text-primary">
+                          <td className="!text-center font-mono font-semibold text-primary">
                             {(user.followers || 0).toLocaleString()}
                           </td>
                         </tr>
@@ -303,12 +305,12 @@ export default function SearchPage() {
                             (window.location.href = `/repo/${repo.owner.login}/${repo.name}`)
                           }
                         >
-                          <td className="text-center font-mono opacity-60 font-bold text-sm">
+                          <td className="text-center font-mono opacity-60 font-semibold text-sm">
                             {rowNum}
                           </td>
                           <td>
                             <div className="flex flex-col min-w-0 max-w-lg">
-                              <strong className="font-bold text-base hover:text-primary transition-colors truncate">
+                              <strong className="font-semibold text-base hover:text-primary transition-colors truncate">
                                 {repo.full_name}
                               </strong>
                               {repo.description && (
@@ -320,14 +322,14 @@ export default function SearchPage() {
                           </td>
                           <td>
                             {repo.language ? (
-                              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 inline-block">
+                              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 inline-block">
                                 {repo.language}
                               </span>
                             ) : (
                               <span className="text-xs opacity-40">—</span>
                             )}
                           </td>
-                          <td className="!text-center font-mono font-bold text-primary">
+                          <td className="!text-center font-mono font-semibold text-primary">
                             {repo.stargazers_count.toLocaleString()}
                           </td>
                           <td className="!text-center font-mono opacity-80">
@@ -340,7 +342,7 @@ export default function SearchPage() {
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              strokeWidth="2.5"
+                              strokeWidth="1.5"
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               className="opacity-40 hover:opacity-100 transition-all inline-block ml-auto"
@@ -360,8 +362,8 @@ export default function SearchPage() {
               query && (
                 <div className="text-center py-16">
                   <p className="opacity-60 mb-4">No repositories found for "{query}".</p>
-                  <div className="inline-flex flex-col items-center gap-3 p-5 rounded-2xl bg-surface-2 border border-white/10 max-w-md mx-auto shadow-lg">
-                    <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold">
+                  <div className="inline-flex flex-col items-center gap-3 p-5 rounded-2xl bg-surface-2 border border-line max-w-md mx-auto shadow-lg">
+                    <div className="flex items-center gap-2 text-warn text-xs font-semibold">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <circle cx="12" cy="12" r="10" />
                         <line x1="12" y1="8" x2="12" y2="12" />
@@ -386,7 +388,7 @@ export default function SearchPage() {
                         }}
                         className="btn btn-secondary text-xs px-3.5 py-2 inline-flex items-center gap-1.5"
                       >
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                           <path d="M21 2l-2 2m-1.5 1.5l-3 3m-5 5l-4 4-2-2 4-4m2.5-2.5l3-3m-6 6l-3-3" />
                           <circle cx="16.5" cy="7.5" r="4.5" />
                         </svg>

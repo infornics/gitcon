@@ -55,248 +55,103 @@ export default function RepoLanding() {
     window.location.href = `/repo/${parsed.owner}/${parsed.name}`;
   };
 
+  const Section = ({
+    title,
+    sub,
+    repos,
+    metric,
+  }: {
+    title: string;
+    sub: string;
+    repos: RepoSearchResult["items"];
+    metric: (r: RepoSearchResult["items"][number]) => string;
+  }) => (
+    <section className="section">
+      <div className="section-head">
+        <h2>{title}</h2>
+        <p>{sub}</p>
+      </div>
+      <div className="repo-grid">
+        {loading
+          ? [1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} className="skeleton repo-card-skel" />
+            ))
+          : repos.map((repo) => (
+              <Link
+                key={repo.id}
+                href={`/repo/${repo.owner.login}/${repo.name}`}
+                className="repo-card"
+              >
+                <div className="repo-card-top">
+                  <span className="repo-lang">{repo.language || "Repository"}</span>
+                  <span className="repo-metric">{metric(repo)}</span>
+                </div>
+                <strong>{repo.name}</strong>
+                <p>{repo.description || "No description provided."}</p>
+                <span className="repo-path">
+                  {repo.owner.login}/{repo.name}
+                </span>
+              </Link>
+            ))}
+      </div>
+    </section>
+  );
+
   return (
-    <main className="py-10">
-      {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center text-center max-w-4xl mx-auto py-16 px-4">
-        <div className="eyebrow">Deep-dive repository analytics</div>
-        <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-7xl tracking-tight max-w-3xl mt-4 mb-4 leading-tight">
-          Stats for any GitHub repository
-        </h1>
-        <p className="text-base sm:text-lg text-text-muted max-w-2xl mx-auto mb-8">
-          Analyze stars, forks, open issues, language breakdown, pull requests,
-          and activity health metrics in seconds.
+    <main>
+      <section className="page-hero">
+        <div className="eyebrow">
+          <span className="cells" aria-hidden="true">
+            <i /><i /><i /><i /><i />
+          </span>
+          Repository analytics
+        </div>
+        <h1 className="tracker-title">Stats for any GitHub repository</h1>
+        <p className="lede">
+          Stars, forks, open issues, language breakdown and activity health for
+          any public repository.
         </p>
-
+        <form className="hero-search" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="owner/repo or a GitHub URL"
+            aria-label="Repository, as owner/repo or a GitHub URL"
+            autoComplete="off"
+            spellCheck={false}
+          />
+          <button type="submit" className="btn btn-primary">
+            Analyze
+          </button>
+        </form>
         {error && (
-          <div className="text-rose-500 text-sm mt-4 font-medium">{error}</div>
-        )}
-      </section>
-
-      {/* Repositories worth watching */}
-      <section className="mt-12">
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h2 className="text-2xl font-bold font-display">
-              Repositories worth watching
-            </h2>
-            <p className="text-sm opacity-60">
-              Public repositories with highest contribution activity built and
-              maintained by Infornics
-            </p>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="panel p-6 skeleton h-48 rounded-2xl" />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {infornicsRepos.map((repo) => (
-              <Link
-                key={repo.id}
-                href={`/repo/${repo.owner.login}/${repo.name}`}
-                className="panel p-6 hover:scale-[1.02] hover:border-primary/30 transition-all duration-300 group flex flex-col justify-between text-inherit no-underline"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    {repo.language ? (
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                        {repo.language}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-offset text-text-muted">
-                        Repo
-                      </span>
-                    )}
-                    <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5" title="Total Commits">
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <circle cx="12" cy="12" r="4" />
-                        <line x1="1.05" y1="12" x2="8" y2="12" />
-                        <line x1="16" y1="12" x2="22.95" y2="12" />
-                      </svg>
-                      {(repo.totalCommits || 0).toLocaleString()} commits
-                    </span>
-                  </div>
-                  <strong className="text-xl font-bold font-display group-hover:text-primary transition-colors block mb-1 truncate">
-                    {repo.name}
-                  </strong>
-                  <p className="text-xs opacity-70 line-clamp-2 leading-relaxed">
-                    {repo.description || "No description provided."}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono opacity-60">
-                  <span className="truncate">
-                    github.com/{repo.owner.login}/{repo.name}
-                  </span>
-                </div>
-              </Link>
-            ))}
+          <div className="text-neg text-sm mt-3" role="alert">
+            {error}
           </div>
         )}
       </section>
 
-      {/* Most Starred Repositories */}
-      <section className="mt-16">
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h2 className="text-2xl font-bold font-display">
-              Popular Repositories
-            </h2>
-            <p className="text-sm opacity-60">
-              Top 6 most starred open-source projects on GitHub
-            </p>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="panel p-6 skeleton h-48 rounded-2xl" />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topStarredRepos.map((repo) => (
-              <Link
-                key={repo.id}
-                href={`/repo/${repo.owner.login}/${repo.name}`}
-                className="panel p-6 hover:scale-[1.02] hover:border-primary/30 transition-all duration-300 group flex flex-col justify-between text-inherit no-underline"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    {repo.language ? (
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                        {repo.language}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-offset text-text-muted">
-                        Repo
-                      </span>
-                    )}
-                    <span className="text-xs font-mono font-bold text-primary flex items-center gap-1">
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                      </svg>
-                      {repo.stargazers_count.toLocaleString()}
-                    </span>
-                  </div>
-                  <strong className="text-xl font-bold font-display group-hover:text-primary transition-colors block mb-1 truncate">
-                    {repo.name}
-                  </strong>
-                  <p className="text-xs opacity-70 line-clamp-2 leading-relaxed">
-                    {repo.description || "No description provided."}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono opacity-60">
-                  <span className="truncate">
-                    github.com/{repo.owner.login}/{repo.name}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Most Forked Repositories */}
-      <section className="mt-20">
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h2 className="text-2xl font-bold font-display">
-              Most Forked Repositories
-            </h2>
-            <p className="text-sm opacity-60">
-              Top 6 most collaborated and forked repositories on GitHub
-            </p>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="panel p-6 skeleton h-48 rounded-2xl" />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {topForkedRepos.map((repo) => (
-              <Link
-                key={repo.id}
-                href={`/repo/${repo.owner.login}/${repo.name}`}
-                className="panel p-6 hover:scale-[1.02] hover:border-primary/30 transition-all duration-300 group flex flex-col justify-between text-inherit no-underline"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    {repo.language ? (
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                        {repo.language}
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-offset text-text-muted">
-                        Repo
-                      </span>
-                    )}
-                    <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5">
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <line x1="6" y1="3" x2="6" y2="15" />
-                        <circle cx="18" cy="6" r="3" />
-                        <circle cx="6" cy="18" r="3" />
-                        <path d="M18 9a9 9 0 0 1-9 9" />
-                      </svg>
-                      {repo.forks_count.toLocaleString()} forks
-                    </span>
-                  </div>
-                  <strong className="text-xl font-bold font-display group-hover:text-primary transition-colors block mb-1 truncate">
-                    {repo.name}
-                  </strong>
-                  <p className="text-xs opacity-70 line-clamp-2 leading-relaxed">
-                    {repo.description || "No description provided."}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono opacity-60">
-                  <span className="truncate">
-                    github.com/{repo.owner.login}/{repo.name}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
+      {(loading || infornicsRepos.length > 0) && (
+        <Section
+          title="Built by Infornics"
+          sub="Public repositories with the most contribution activity"
+          repos={infornicsRepos}
+          metric={(r) => `${(r.totalCommits || 0).toLocaleString()} commits`}
+        />
+      )}
+      <Section
+        title="Most starred"
+        sub="The six most starred open source projects on GitHub"
+        repos={topStarredRepos}
+        metric={(r) => `${r.stargazers_count.toLocaleString()} stars`}
+      />
+      <Section
+        title="Most forked"
+        sub="The six most forked repositories on GitHub"
+        repos={topForkedRepos}
+        metric={(r) => `${r.forks_count.toLocaleString()} forks`}
+      />
     </main>
   );
 }

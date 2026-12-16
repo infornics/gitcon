@@ -97,7 +97,7 @@ export default function RepoDetail() {
     return (
       <main className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center max-w-md">
-          <div className="p-4 rounded-full bg-rose-500/10 text-rose-500 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+          <div className="p-4 rounded-full bg-neg/10 text-neg w-16 h-16 mx-auto mb-4 flex items-center justify-center">
             <svg
               width="32"
               height="32"
@@ -111,7 +111,7 @@ export default function RepoDetail() {
               <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
           </div>
-          <h2 className="text-2xl font-bold mb-2">Repository Not Found or Private</h2>
+          <h2 className="text-2xl font-semibold mb-2">Repository Not Found or Private</h2>
           <p className="opacity-70 text-sm mb-6">{error}</p>
           <div className="flex flex-col gap-3 items-center">
             <button
@@ -138,7 +138,7 @@ export default function RepoDetail() {
             </button>
             <Link
               href="/repo"
-              className="text-xs text-text-muted hover:text-white transition-colors underline"
+              className="text-xs text-text-muted hover:text-text transition-colors underline"
             >
               ← Back to Repository Search
             </Link>
@@ -215,12 +215,12 @@ export default function RepoDetail() {
               <div className="mt-3 flex items-center">
                 <button
                   onClick={() => setShowConscoreModal(true)}
-                  className="px-3.5 py-1.5 rounded-full text-sm font-mono font-extrabold bg-primary/15 text-primary border border-primary/40 inline-flex items-center gap-2 shadow-sm shadow-primary/10 hover:border-primary/60 hover:bg-primary/20 transition-all cursor-pointer group text-left"
+                  className="px-3.5 py-1.5 rounded-full text-sm font-mono font-semibold bg-primary/15 text-primary border border-primary/40 inline-flex items-center gap-2 shadow-sm shadow-primary/10 hover:border-primary/60 hover:bg-primary/20 transition-all cursor-pointer group text-left"
                   title="View Conscore calculation breakdown"
                   aria-label="View Conscore calculation breakdown"
                 >
-                  <span className="tracking-wide font-normal">
-                    <span className="text-lg font-bold">
+                  <span className="font-normal">
+                    <span className="text-lg font-semibold">
                       {(repo.conScore ?? 0).toLocaleString()}
                     </span>
                     &nbsp;conscore
@@ -249,11 +249,11 @@ export default function RepoDetail() {
           {/* Badges, description & topics — now inline with title on the right */}
           <div className="flex-1 lg:max-w-xl">
             <div className="flex items-center gap-3 mb-3 flex-wrap">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
                 {repo.primaryLanguage?.name || "Code"}
               </span>
               {repo.licenseInfo && (
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-surface-2 text-text-muted border border-white/5 inline-flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-surface-2 text-text-muted border border-line inline-flex items-center gap-1.5">
                   <svg
                     width="12"
                     height="12"
@@ -274,7 +274,7 @@ export default function RepoDetail() {
                 </span>
               )}
               {repo.defaultBranchRef && (
-                <span className="px-3 py-1 rounded-full text-xs font-mono text-text-muted bg-surface-2 border border-white/5 inline-flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full text-xs font-mono text-text-muted bg-surface-2 border border-line inline-flex items-center gap-1.5">
                   <svg
                     width="12"
                     height="12"
@@ -389,14 +389,14 @@ export default function RepoDetail() {
                 {languageBreakdown.map((lang) => (
                   <div
                     key={lang.name}
-                    className="flex items-center justify-between p-3 rounded-xl bg-surface-2 border border-white/5"
+                    className="flex items-center justify-between p-3 rounded-xl bg-surface-2 border border-line"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
                         className="w-3 h-3 rounded-full shrink-0"
                         style={{ backgroundColor: lang.color }}
                       />
-                      <span className="font-bold text-sm truncate">
+                      <span className="font-semibold text-sm truncate">
                         {lang.name}
                       </span>
                     </div>
@@ -422,7 +422,7 @@ export default function RepoDetail() {
             </div>
 
             <div className="flex flex-col gap-4 mt-4">
-              <div className="flex justify-between items-center py-2.5 border-b border-white/5 text-sm">
+              <div className="flex justify-between items-center py-2.5 border-b border-line text-sm">
                 <span className="opacity-60">
                   Total Commits (Default Branch)
                 </span>
@@ -431,7 +431,7 @@ export default function RepoDetail() {
                 </strong>
               </div>
 
-              <div className="flex justify-between items-center py-2.5 border-b border-white/5 text-sm">
+              <div className="flex justify-between items-center py-2.5 border-b border-line text-sm">
                 <span className="opacity-60">Created Date</span>
                 <span className="font-mono text-xs">
                   {new Date(repo.createdAt).toLocaleDateString(undefined, {
@@ -442,7 +442,7 @@ export default function RepoDetail() {
                 </span>
               </div>
 
-              <div className="flex justify-between items-center py-2.5 border-b border-white/5 text-sm">
+              <div className="flex justify-between items-center py-2.5 border-b border-line text-sm">
                 <span className="opacity-60">Last Updated</span>
                 <span className="font-mono text-xs">
                   {new Date(repo.updatedAt).toLocaleDateString(undefined, {
@@ -453,7 +453,7 @@ export default function RepoDetail() {
                 </span>
               </div>
 
-              <div className="flex justify-between items-center py-2.5 border-b border-white/5 text-sm">
+              <div className="flex justify-between items-center py-2.5 border-b border-line text-sm">
                 <span className="opacity-60">Fork Ratio</span>
                 <span className="font-mono text-xs">
                   {(
@@ -471,7 +471,7 @@ export default function RepoDetail() {
       {/* Contributors Section */}
       <section className="panel leaderboard-panel">
         <div className="panel-head flex justify-between items-center mb-4">
-            <h2 className="text-2xl font-bold font-display">Contributors</h2>
+            <h2 className="text-2xl font-semibold font-display">Contributors</h2>
             <p className="text-xs opacity-60 mt-0.5">
               Ranked by total code impact: Commits + Contribution Size + Additions + Deletions + Files Affected
             </p>
@@ -479,7 +479,7 @@ export default function RepoDetail() {
             href={`${repo.url}/graphs/contributors`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-bold text-primary hover:underline"
+            className="text-xs font-semibold text-primary hover:underline"
           >
             All Contributors on GitHub ↗
           </a>
@@ -556,7 +556,7 @@ export default function RepoDetail() {
                       className="cursor-pointer"
                       onClick={() => (window.location.href = `/user/${c.login}`)}
                     >
-                      <td className="text-center font-mono opacity-60 font-bold text-sm">
+                      <td className="text-center font-mono opacity-60 font-semibold text-sm">
                         {idx + 1}
                       </td>
                       <td>
@@ -564,25 +564,25 @@ export default function RepoDetail() {
                           <img
                             src={c.avatar_url}
                             alt={c.login}
-                            className="w-10 h-10 rounded-full border border-white/10 shrink-0"
+                            className="w-10 h-10 rounded-full border border-line shrink-0"
                           />
                           <div>
-                            <div className="font-bold">{c.name || c.login}</div>
+                            <div className="font-semibold">{c.name || c.login}</div>
                             <div className="text-xs opacity-60">@{c.login}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="text-center! font-mono font-bold text-primary">
+                      <td className="text-center! font-mono font-semibold text-primary">
                         {c.contributions.toLocaleString()}
                       </td>
                       <td className="text-center! font-mono text-xs">
                         {c.additions || c.deletions ? (
                           <span className="flex items-center justify-center gap-2">
-                            <span className="text-emerald-500 font-bold">
+                            <span className="text-pos font-semibold">
                               +{c.additions?.toLocaleString()}
                             </span>
                             <span className="opacity-30">/</span>
-                            <span className="text-rose-500 font-bold">
+                            <span className="text-neg font-semibold">
                               -{c.deletions?.toLocaleString()}
                             </span>
                           </span>
@@ -590,7 +590,7 @@ export default function RepoDetail() {
                           <span className="opacity-40">—</span>
                         )}
                       </td>
-                      <td className="text-center! font-mono text-xs font-bold text-primary">
+                      <td className="text-center! font-mono text-xs font-semibold text-primary">
                         {totalLines > 0 ? (
                           formatBytes(totalLines * 45)
                         ) : (
@@ -600,7 +600,7 @@ export default function RepoDetail() {
                       <td className="text-center! font-mono opacity-80 text-xs">
                         {c.totalRepoFiles && c.totalRepoFiles > 0 ? (
                           <span>
-                            <span className="font-bold">
+                            <span className="font-semibold">
                               {(
                                 c.filesTouchedApprox || c.contributions
                               ).toLocaleString()}
@@ -618,7 +618,7 @@ export default function RepoDetail() {
                       </td>
                       <td>
                         {repo.primaryLanguage?.name ? (
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 inline-block">
+                          <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 inline-block">
                             {repo.primaryLanguage.name}
                           </span>
                         ) : (
@@ -642,13 +642,13 @@ export default function RepoDetail() {
       {showConscoreModal && (
         <div
           onClick={() => setShowConscoreModal(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs cursor-pointer"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim cursor-pointer"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-surface border border-white/10 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200 cursor-default"
+            className="bg-surface border border-line rounded-2xl max-w-lg w-full p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200 cursor-default"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+            <div className="flex items-center justify-between border-b border-line pb-4 mb-4">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
                   <svg
@@ -667,7 +667,7 @@ export default function RepoDetail() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold font-display">Conscore</h3>
+                  <h3 className="text-xl font-semibold font-display">Conscore</h3>
                   <p className="text-xs text-text-muted">
                     Repository Momentum Score
                   </p>
@@ -675,7 +675,7 @@ export default function RepoDetail() {
               </div>
               <button
                 onClick={() => setShowConscoreModal(false)}
-                className="p-1 rounded-lg text-text-muted hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-text-muted hover:text-text hover:bg-surface-offset transition-colors cursor-pointer"
               >
                 <svg
                   width="20"
@@ -698,54 +698,54 @@ export default function RepoDetail() {
                 lifetime velocity, recent contributions, and activity recency.
               </p>
 
-              <div className="p-4 rounded-xl bg-surface-2 border border-white/5 font-mono text-xs text-primary space-y-1">
+              <div className="p-4 rounded-xl bg-surface-2 border border-line font-mono text-xs text-primary space-y-1">
                 <div>Conscore = Stars + Forks + Total Commits</div>
                 <div className="pl-14">+ Commits (Past 3 Months)</div>
                 <div className="pl-14">- Days Since Last Active</div>
               </div>
 
               <div className="space-y-2 pt-2 text-xs">
-                <div className="flex justify-between items-center py-1.5 border-b border-white/5">
-                  <span className="font-medium text-white flex items-center gap-1.5">
-                    <span className="text-primary font-bold">+1</span>{" "}
+                <div className="flex justify-between items-center py-1.5 border-b border-line">
+                  <span className="font-medium text-text flex items-center gap-1.5">
+                    <span className="text-primary font-semibold">+1</span>{" "}
                     Stargazers
                   </span>
                   <span className="font-mono text-text-muted">
                     +{repo.stargazerCount.toLocaleString()}
                   </span>
                 </div>
-                <div className="flex justify-between items-center py-1.5 border-b border-white/5">
-                  <span className="font-medium text-white flex items-center gap-1.5">
-                    <span className="text-primary font-bold">+1</span> Forks
+                <div className="flex justify-between items-center py-1.5 border-b border-line">
+                  <span className="font-medium text-text flex items-center gap-1.5">
+                    <span className="text-primary font-semibold">+1</span> Forks
                   </span>
                   <span className="font-mono text-text-muted">
                     +{repo.forkCount.toLocaleString()}
                   </span>
                 </div>
-                <div className="flex justify-between items-center py-1.5 border-b border-white/5">
-                  <span className="font-medium text-white flex items-center gap-1.5">
-                    <span className="text-primary font-bold">+1</span> Lifetime
+                <div className="flex justify-between items-center py-1.5 border-b border-line">
+                  <span className="font-medium text-text flex items-center gap-1.5">
+                    <span className="text-primary font-semibold">+1</span> Lifetime
                     Commits
                   </span>
                   <span className="font-mono text-text-muted">
                     +{commitCount?.toLocaleString() || 0}
                   </span>
                 </div>
-                <div className="flex justify-between items-center py-1.5 border-b border-white/5">
-                  <span className="font-medium text-white flex items-center gap-1.5">
-                    <span className="text-primary font-bold">+1</span> Commits
+                <div className="flex justify-between items-center py-1.5 border-b border-line">
+                  <span className="font-medium text-text flex items-center gap-1.5">
+                    <span className="text-primary font-semibold">+1</span> Commits
                     (Past 90 Days)
                   </span>
                   <span className="font-mono text-text-muted">
                     +{repo.commitsPast3Months?.toLocaleString() || 0}
                   </span>
                 </div>
-                <div className="flex justify-between items-center py-1.5 border-b border-white/5">
-                  <span className="font-medium text-white flex items-center gap-1.5">
-                    <span className="text-rose-400 font-bold">-1</span> Days
+                <div className="flex justify-between items-center py-1.5 border-b border-line">
+                  <span className="font-medium text-text flex items-center gap-1.5">
+                    <span className="text-neg font-semibold">-1</span> Days
                     Inactive
                   </span>
-                  <span className="font-mono text-rose-400">
+                  <span className="font-mono text-neg">
                     -
                     {Math.floor(
                       Math.max(
@@ -759,7 +759,7 @@ export default function RepoDetail() {
                     ).toLocaleString()}
                   </span>
                 </div>
-                <div className="flex justify-between items-center pt-2 text-sm text-white">
+                <div className="flex justify-between items-center pt-2 text-sm text-text">
                   <span>Calculated Conscore</span>
                   <span className="font-mono text-primary text-base">
                     {(repo.conScore ?? 0).toLocaleString()}

@@ -96,7 +96,7 @@ export default function UserRepositories() {
     return (
       <main className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-500 mb-2">Error</h2>
+          <h2 className="text-2xl font-semibold text-neg mb-2">Error</h2>
           <p className="opacity-70">{error}</p>
           <Link href={`/user/${username}`} className="btn btn-primary mt-4">
             Back to profile
@@ -120,10 +120,10 @@ export default function UserRepositories() {
             </div>
             <div className="flex items-center gap-4">
               <div className="text-right hidden sm:block">
-                <div className="text-xs opacity-60 uppercase tracking-wider">
+                <div className="text-xs opacity-60 ">
                   Total Repos
                 </div>
-                <div className="font-bold text-primary font-mono">
+                <div className="font-semibold text-primary font-mono">
                   {repos.length}
                 </div>
               </div>
@@ -154,16 +154,16 @@ export default function UserRepositories() {
                       i === 0
                         ? {
                             label: "Most Contributions",
-                            color: "#ffd700",
+                            color: "#2dd4bf",
                           }
                         : i === 1
                           ? {
                               label: "#2 Most Contributions",
-                              color: "#c0c0c0",
+                              color: "#8a8a92",
                             }
                           : {
                               label: "#3 Most Contributions",
-                              color: "#cd7f32",
+                              color: "#8a8a92",
                             };
 
                     return (
@@ -172,30 +172,28 @@ export default function UserRepositories() {
                         href={`/repo/${repo.owner}/${repo.name}`}
                         className="p-6 rounded-2xl border flex flex-col gap-4 hover:border-primary/40 transition-colors duration-200 group text-inherit no-underline"
                         style={{
-                          background: `radial-gradient(circle at top right, color-mix(in oklab, var(--color-primary) 6%, var(--color-surface-2)), var(--color-surface-2))`,
                           borderColor: badge.color + "35",
-                          boxShadow: `0 10px 30px ${badge.color}0a`,
                         }}
                       >
                         <div className="flex justify-between items-center">
                           <span
-                            className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5"
+                            className="text-xs font-semibold flex items-center gap-1.5"
                             style={{ color: badge.color }}
                           >
                             {badge.label}
                           </span>
-                          <div className="flex items-center gap-1 bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-mono text-xs font-bold shrink-0">
+                          <div className="flex items-center gap-1 bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-mono text-xs font-semibold shrink-0">
                             {repo.count} commits
                           </div>
                         </div>
 
                         <div className="flex justify-between items-end mt-2">
                           <div className="flex flex-col min-w-0">
-                            <strong className="text-lg font-bold truncate group-hover:text-primary transition-colors tracking-tight inline-flex items-center gap-2">
+                            <strong className="text-lg font-semibold truncate group-hover:text-primary transition-colors tracking-tight inline-flex items-center gap-2">
                               {repo.name}
                               {repo.isPrivate && (
                                 <span
-                                  className="inline-flex items-center justify-center p-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0 opacity-80 hover:opacity-100 transition-opacity"
+                                  className="inline-flex items-center justify-center p-1 rounded-md bg-warn/10 text-warn border border-warn/20 shrink-0 opacity-80 hover:opacity-100 transition-opacity"
                                   title="Private repository"
                                 >
                                   <svg
@@ -258,14 +256,14 @@ export default function UserRepositories() {
                     <Link
                       key={i}
                       href={`/repo/${repo.owner}/${repo.name}`}
-                      className="p-5 rounded-xl bg-surface-2 border border-white/5 flex justify-between items-center hover:border-primary/20 hover:scale-[1.01] transition-all duration-300 group text-inherit no-underline"
+                      className="p-5 rounded-xl bg-surface-2 border border-line flex justify-between items-center hover:border-primary/20 hover:scale-[1.01] transition-all duration-300 group text-inherit no-underline"
                     >
                       <div className="flex flex-col min-w-0">
                         <strong className="text-base truncate group-hover:text-primary transition-colors inline-flex items-center gap-2">
                           {repo.name}
                           {repo.isPrivate && (
                             <span
-                              className="inline-flex items-center justify-center p-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0 opacity-80 hover:opacity-100 transition-opacity"
+                              className="inline-flex items-center justify-center p-1 rounded-md bg-warn/10 text-warn border border-warn/20 shrink-0 opacity-80 hover:opacity-100 transition-opacity"
                               title="Private repository"
                             >
                               <svg
@@ -300,7 +298,7 @@ export default function UserRepositories() {
                           <strong className="font-mono text-primary text-lg leading-none">
                             {repo.count}
                           </strong>
-                          <span className="text-[10px] opacity-40 uppercase tracking-wider mt-1">
+                          <span className="text-[10px] opacity-40 mt-1">
                             commits
                           </span>
                         </div>

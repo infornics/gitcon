@@ -192,7 +192,7 @@ export default function UserLanguages() {
     return (
       <main className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-500 mb-2">Error</h2>
+          <h2 className="text-2xl font-semibold text-neg mb-2">Error</h2>
           <p className="opacity-70">{error}</p>
           <Link href={`/user/${username}`} className="btn btn-primary mt-4">
             Back to profile
@@ -216,10 +216,10 @@ export default function UserLanguages() {
             </div>
             <div className="flex items-center gap-4">
               <div className="text-right hidden sm:block">
-                <div className="text-xs opacity-60 uppercase tracking-wider">
+                <div className="text-xs opacity-60 ">
                   Total Code
                 </div>
-                <div className="font-bold text-primary font-mono">
+                <div className="font-semibold text-primary font-mono">
                   {formatBytes(totalSize)}
                 </div>
               </div>
@@ -250,16 +250,16 @@ export default function UserLanguages() {
                       i === 0
                         ? {
                             label: "Most Used",
-                            color: "#ffd700",
+                            color: "#2dd4bf",
                           }
                         : i === 1
                           ? {
                               label: "#2 Most Used",
-                              color: "#c0c0c0",
+                              color: "#8a8a92",
                             }
                           : {
                               label: "#3 Most Used",
-                              color: "#cd7f32",
+                              color: "#8a8a92",
                             };
 
                     return (
@@ -267,20 +267,18 @@ export default function UserLanguages() {
                         key={i}
                         className="p-6 rounded-2xl border flex flex-col gap-4 hover:border-primary/40 transition-colors duration-200"
                         style={{
-                          background: `radial-gradient(circle at top right, color-mix(in oklab, ${lang.color || "#ccc"} 10%, var(--color-surface-2)), var(--color-surface-2))`,
                           borderColor: badge.color + "35",
-                          boxShadow: `0 10px 30px ${badge.color}0a`,
                         }}
                       >
                         <div className="flex flex-col gap-3">
                           <div className="flex justify-between items-center">
                             <span
-                              className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5"
+                              className="text-xs font-semibold flex items-center gap-1.5"
                               style={{ color: badge.color }}
                             >
                               {badge.label}
                             </span>
-                            <span className="font-mono text-primary font-extrabold text-2xl">
+                            <span className="font-mono text-primary font-semibold text-2xl">
                               {lang.percent.toFixed(2)}%
                             </span>
                           </div>
@@ -289,7 +287,7 @@ export default function UserLanguages() {
                               className="w-4.5 h-4.5 rounded-full inline-block shrink-0"
                               style={{ backgroundColor: lang.color || "#ccc" }}
                             />
-                            <span className="font-bold text-xl tracking-tight">
+                            <span className="font-semibold text-xl tracking-tight">
                               {lang.name}
                             </span>
                           </div>
@@ -305,7 +303,7 @@ export default function UserLanguages() {
                           />
                         </div>
 
-                        <div className="flex justify-between items-center text-xs font-mono mt-2 pt-3 border-t border-white/10 gap-2">
+                        <div className="flex justify-between items-center text-xs font-mono mt-2 pt-3 border-t border-line gap-2">
                           <span className="opacity-60 shrink-0">Size: {formatBytes(lang.size)}</span>
                           {lang.topRepo && (
                             <div className="flex items-center gap-1.5 overflow-hidden justify-end text-right min-w-0">
@@ -335,7 +333,7 @@ export default function UserLanguages() {
                   {languages.slice(3).map((lang, i) => (
                     <div
                       key={i}
-                      className="p-5 rounded-xl bg-surface-2 border border-white/5 flex flex-col gap-3 hover:border-primary/20 transition-all duration-300"
+                      className="p-5 rounded-xl bg-surface-2 border border-line flex flex-col gap-3 hover:border-primary/20 transition-all duration-300"
                     >
                       <div className="flex justify-between items-center">
                         <div className="flex items-center gap-3">
@@ -343,9 +341,9 @@ export default function UserLanguages() {
                             className="w-3.5 h-3.5 rounded-full inline-block"
                             style={{ backgroundColor: lang.color || "#ccc" }}
                           />
-                          <span className="font-bold text-lg">{lang.name}</span>
+                          <span className="font-semibold text-lg">{lang.name}</span>
                         </div>
-                        <span className="font-mono text-primary font-bold text-lg">
+                        <span className="font-mono text-primary font-semibold text-lg">
                           {lang.percent.toFixed(2)}%
                         </span>
                       </div>
@@ -360,7 +358,7 @@ export default function UserLanguages() {
                         />
                       </div>
 
-                      <div className="flex justify-between items-center text-xs font-mono mt-1 pt-2 border-t border-white/5 gap-2">
+                      <div className="flex justify-between items-center text-xs font-mono mt-1 pt-2 border-t border-line gap-2">
                         <div className="flex items-center gap-3 opacity-60 shrink-0">
                           <span>Size: {formatBytes(lang.size)}</span>
                           <span>•</span>

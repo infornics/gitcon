@@ -1,0 +1,332 @@
+
+/* ==========================================================================
+   GitHub Markdown Body & README Studio
+   ========================================================================== */
+.github-markdown-body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+  word-wrap: break-word;
+}
+
+.github-markdown-body h1,
+.github-markdown-body h2,
+.github-markdown-body h3,
+.github-markdown-body h4,
+.github-markdown-body h5,
+.github-markdown-body h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.github-markdown-body h1 {
+  font-size: 1.85em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+}
+
+.github-markdown-body h2 {
+  font-size: 1.45em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-text) 8%, transparent);
+}
+
+.github-markdown-body h3 {
+  font-size: 1.2em;
+}
+
+.github-markdown-body p,
+.github-markdown-body blockquote,
+.github-markdown-body ul,
+.github-markdown-body ol,
+.github-markdown-body dl,
+.github-markdown-body table,
+.github-markdown-body pre {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.github-markdown-body a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.github-markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.github-markdown-body img {
+  max-width: 100%;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: var(--radius-sm);
+}
+
+.github-markdown-body blockquote {
+  padding: 0 1em;
+  color: var(--color-text-muted);
+  border-left: 0.25em solid var(--color-primary);
+  background: color-mix(in oklab, var(--color-surface-offset) 40%, transparent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.github-markdown-body hr {
+  height: 0.2em;
+  padding: 0;
+  margin: 24px 0;
+  background-color: color-mix(in oklab, var(--color-text) 10%, transparent);
+  border: 0;
+}
+
+.github-markdown-body ul,
+.github-markdown-body ol {
+  padding-left: 2em;
+}
+
+.github-markdown-body ul {
+  list-style-type: disc;
+}
+
+.github-markdown-body ol {
+  list-style-type: decimal;
+}
+
+.github-markdown-body li {
+  margin-top: 0.25em;
+}
+
+.github-markdown-body code:not(pre code) {
+  padding: 0.2em 0.4em;
+  margin: 0;
+  font-size: 85%;
+  background-color: var(--color-surface-offset);
+  border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.github-markdown-body pre {
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.github-markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "JetBrains Mono", monospace;
+  color: #58a6ff;
+  letter-spacing: 0.02em;
+}
+
+.github-markdown-body table {
+  width: 100%;
+  display: table;
+  overflow: auto;
+  border-spacing: 0;
+  border-collapse: separate;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 0;
+  margin-bottom: 20px;
+  background: rgba(13, 17, 23, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.github-markdown-body table th,
+.github-markdown-body table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.github-markdown-body table th {
+  font-weight: 700;
+  background-color: rgba(22, 27, 34, 0.85);
+  color: var(--color-text);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.github-markdown-body table tr:last-child td {
+  border-bottom: 0;
+}
+
+.github-markdown-body table tr:nth-child(2n) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.github-markdown-body table tr:hover td {
+  background-color: rgba(88, 170, 176, 0.04);
+}
+
+.github-markdown-body [align="center"] {
+  text-align: center;
+}
+
+.github-markdown-body [align="center"] img {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Utilities for studio controls */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scroll Fade Mask Effects */
+.scroll-mask-right {
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 48px), transparent 100%);
+  mask-image: linear-gradient(to right, black calc(100% - 48px), transparent 100%);
+}
+
+.scroll-mask-left {
+  -webkit-mask-image: linear-gradient(to left, black calc(100% - 48px), transparent 100%);
+  mask-image: linear-gradient(to left, black calc(100% - 48px), transparent 100%);
+}
+
+.scroll-mask-both {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 48px, black calc(100% - 48px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 48px, black calc(100% - 48px), transparent 100%);
+}
+
+/* =========================================================================
+   Readme Studio Light Mode Refinements
+   ========================================================================= */
+[data-theme="light"] .readme-studio-page {
+  --color-border-subtle: color-mix(in oklab, var(--color-text) 12%, transparent);
+  --color-border-faint: color-mix(in oklab, var(--color-text) 8%, transparent);
+}
+
+/* Map hardcoded dark border utility classes in readme studio to light borders */
+[data-theme="light"] .readme-studio-page .border-white\/10,
+[data-theme="light"] .readme-studio-page .border-white\/15,
+[data-theme="light"] .readme-studio-page .border-white\/20,
+[data-theme="light"] .readme-studio-page .border-white\/30 {
+  border-color: color-mix(in oklab, var(--color-text) 12%, transparent);
+}
+
+[data-theme="light"] .readme-studio-page .border-white\/5 {
+  border-color: color-mix(in oklab, var(--color-text) 8%, transparent);
+}
+
+[data-theme="light"] .readme-studio-page .hover\:border-white\/20:hover,
+[data-theme="light"] .readme-studio-page .hover\:border-white\/30:hover {
+  border-color: color-mix(in oklab, var(--color-text) 22%, transparent);
+}
+
+/* Map hardcoded dark backgrounds in search & thumbnail cards */
+[data-theme="light"] .readme-studio-page .bg-black\/40,
+[data-theme="light"] .readme-studio-page .bg-black\/50 {
+  background-color: var(--color-surface);
+  border-color: color-mix(in oklab, var(--color-text) 12%, transparent);
+}
+
+[data-theme="light"] .readme-studio-page input::placeholder {
+  color: var(--color-text-faint);
+}
+
+/* Light mode Live Preview & traffic light titlebar (GitHub Light theme) */
+[data-theme="light"] .readme-preview-titlebar {
+  background-color: #f6f8fa;
+  border-bottom-color: #d0d7de;
+  color: #1f2328;
+}
+
+[data-theme="light"] .readme-preview-titlebar .text-text-muted,
+[data-theme="light"] .readme-preview-titlebar .text-text {
+  color: #57606a;
+}
+
+[data-theme="light"] .readme-preview-wrapper {
+  background-color: #ffffff;
+  color: #1f2328;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body {
+  color: #1f2328;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h1,
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h2,
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h3,
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h4,
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h5,
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h6 {
+  color: #1f2328;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h1 {
+  border-bottom-color: #d0d7de;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body h2 {
+  border-bottom-color: #d0d7de;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body hr {
+  background-color: #d0d7de;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body table {
+  background: #ffffff;
+  border-color: #d0d7de;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body table th {
+  background-color: #f6f8fa;
+  color: #24292f;
+  border-bottom-color: #d0d7de;
+  border-right-color: #d0d7de;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body table td {
+  border-bottom-color: #d0d7de;
+  border-right-color: #eaeef2;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body table tr:nth-child(2n) {
+  background-color: #f6f8fa;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body table tr:hover td {
+  background-color: #f3f4f6;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body pre {
+  background-color: #f6f8fa;
+  border-color: #d0d7de;
+  box-shadow: none;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body pre code {
+  color: #0969da;
+}
+
+[data-theme="light"] .readme-preview-wrapper .github-markdown-body code:not(pre code) {
+  background-color: #eff1f3;
+  border-color: #d0d7de;
+  color: #24292f;
+}
+
+
+
+
+

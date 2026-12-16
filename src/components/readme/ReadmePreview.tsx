@@ -20,7 +20,7 @@ export function ReadmePreview({ markdown }: ReadmePreviewProps) {
       return parsed;
     } catch (e) {
       console.error("Marked parse error:", e);
-      return `<p class="text-rose-400">Failed to render markdown preview.</p>`;
+      return `<p class="text-neg">Failed to render markdown preview.</p>`;
     }
   }, [markdown]);
 
@@ -38,7 +38,7 @@ export function ReadmePreview({ markdown }: ReadmePreviewProps) {
 
   return (
     <div className="flex flex-col w-full h-full">
-      <div className="readme-preview-titlebar flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-white/10 text-xs select-none transition-colors">
+      <div className="readme-preview-titlebar flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-line text-xs select-none transition-colors">
         <div className="flex items-center gap-2">
           {/* Mac Traffic Lights */}
           <div className="flex items-center gap-1.5 mr-2">
@@ -52,7 +52,7 @@ export function ReadmePreview({ markdown }: ReadmePreviewProps) {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 font-semibold">
+          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-pos/15 text-pos border border-pos/20 font-semibold">
             Live Preview
           </span>
         </div>

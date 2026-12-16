@@ -205,7 +205,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
       title: "Modern Developer",
       description: "Balanced hero, animated typing effect, sleek analytics cards, badges & repos.",
       badge: "Popular",
-      badgeColor: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+      badgeColor: "bg-pos/15 text-pos border-pos/30",
       layoutType: "modern",
     },
     {
@@ -229,7 +229,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
       title: "Cyberpunk Terminal",
       description: "Hacker / terminal aesthetic, interactive code block, and synthwave telemetry.",
       badge: "Terminal",
-      badgeColor: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+      badgeColor: "bg-warn/15 text-warn border-warn/30",
       layoutType: "cyberpunk",
     },
   ];
@@ -239,58 +239,58 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
     switch (type) {
       case "modern":
         return (
-          <div className="w-full h-14 rounded-lg bg-black/40 border border-white/5 p-2 flex flex-col justify-between mb-2.5 overflow-hidden">
+          <div className="w-full h-14 rounded-lg bg-sunken border border-line p-2 flex flex-col justify-between mb-2.5 overflow-hidden">
             <div className="flex items-center gap-1.5">
               <div className="w-3.5 h-3.5 rounded-full bg-primary/70 shrink-0" />
-              <div className="h-2 w-16 rounded bg-white/20" />
-              <div className="h-1.5 w-10 rounded bg-white/10" />
+              <div className="h-2 w-16 rounded bg-surface-offset" />
+              <div className="h-1.5 w-10 rounded bg-surface-offset" />
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               <div className="h-4 rounded bg-primary/20 border border-primary/30" />
-              <div className="h-4 rounded bg-white/10 border border-white/10" />
+              <div className="h-4 rounded bg-surface-offset border border-line" />
             </div>
           </div>
         );
       case "minimal":
         return (
-          <div className="w-full h-14 rounded-lg bg-black/40 border border-white/5 p-2 flex flex-col justify-between mb-2.5 overflow-hidden">
+          <div className="w-full h-14 rounded-lg bg-sunken border border-line p-2 flex flex-col justify-between mb-2.5 overflow-hidden">
             <div className="space-y-1">
-              <div className="h-2.5 w-20 rounded bg-white/30" />
-              <div className="h-1.5 w-28 rounded bg-white/15" />
+              <div className="h-2.5 w-20 rounded bg-surface-offset" />
+              <div className="h-1.5 w-28 rounded bg-surface-offset" />
             </div>
             <div className="flex gap-1 items-center">
-              <div className="h-2 w-8 rounded-full bg-white/20" />
-              <div className="h-2 w-8 rounded-full bg-white/20" />
-              <div className="h-2 w-8 rounded-full bg-white/20" />
+              <div className="h-2 w-8 rounded-full bg-surface-offset" />
+              <div className="h-2 w-8 rounded-full bg-surface-offset" />
+              <div className="h-2 w-8 rounded-full bg-surface-offset" />
             </div>
           </div>
         );
       case "showcase":
         return (
-          <div className="w-full h-14 rounded-lg bg-black/40 border border-white/5 p-2 flex flex-col justify-between mb-2.5 overflow-hidden">
+          <div className="w-full h-14 rounded-lg bg-sunken border border-line p-2 flex flex-col justify-between mb-2.5 overflow-hidden">
             <div className="flex justify-center">
               <div className="h-2 w-24 rounded bg-primary/50" />
             </div>
             <div className="flex justify-center gap-1">
-              <div className="w-3 h-3 rounded bg-amber-400/30 border border-amber-400/40" />
-              <div className="w-3 h-3 rounded bg-amber-400/30 border border-amber-400/40" />
-              <div className="w-3 h-3 rounded bg-amber-400/30 border border-amber-400/40" />
+              <div className="w-3 h-3 rounded bg-warn/30 border border-warn/40" />
+              <div className="w-3 h-3 rounded bg-warn/30 border border-warn/40" />
+              <div className="w-3 h-3 rounded bg-warn/30 border border-warn/40" />
             </div>
             <div className="grid grid-cols-3 gap-1">
-              <div className="h-2 rounded bg-white/10" />
-              <div className="h-2 rounded bg-white/10" />
-              <div className="h-2 rounded bg-white/10" />
+              <div className="h-2 rounded bg-surface-offset" />
+              <div className="h-2 rounded bg-surface-offset" />
+              <div className="h-2 rounded bg-surface-offset" />
             </div>
           </div>
         );
       case "cyberpunk":
         return (
-          <div className="w-full h-14 rounded-lg bg-black/50 border border-white/5 p-1.5 flex flex-col justify-between mb-2.5 overflow-hidden font-mono">
+          <div className="w-full h-14 rounded-lg bg-sunken border border-line p-1.5 flex flex-col justify-between mb-2.5 overflow-hidden font-mono">
             <div className="flex items-center gap-1">
-              <div className="w-1.5 h-1.5 rounded-full bg-rose-500/80" />
-              <div className="w-1.5 h-1.5 rounded-full bg-amber-500/80" />
-              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
-              <div className="h-1.5 w-12 rounded bg-white/10 ml-1" />
+              <div className="w-1.5 h-1.5 rounded-full bg-neg/80" />
+              <div className="w-1.5 h-1.5 rounded-full bg-warn/80" />
+              <div className="w-1.5 h-1.5 rounded-full bg-pos/80" />
+              <div className="h-1.5 w-12 rounded bg-surface-offset ml-1" />
             </div>
             <div className="text-[8px] text-primary/80 font-mono leading-tight">
               $&gt; const dev = &#123; mode: &apos;cyber&apos; &#125;;
@@ -302,12 +302,12 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
   };
 
   return (
-    <div className="flex flex-col h-full rounded-2xl overflow-hidden border border-white/10 bg-surface shadow-2xl backdrop-blur-xl">
+    <div className="flex flex-col h-full rounded-2xl overflow-hidden border border-line bg-surface shadow-2xl ">
       {/* Controls Segmented Header Navigation */}
-      <div className="relative border-b border-white/10 bg-surface-2/80 p-2 backdrop-blur-md overflow-hidden">
+      <div className="relative border-b border-line bg-surface-2/80 p-2 overflow-hidden">
         {/* Left Faded Blur Indicator */}
         <div
-          className={`absolute left-0 top-0 bottom-0 w-12 z-20 pointer-events-none transition-opacity duration-300 bg-gradient-to-r from-surface to-transparent backdrop-blur-[2px] ${
+          className={`absolute left-0 top-0 bottom-0 w-12 z-20 pointer-events-none transition-opacity duration-300 bg-gradient-to-r from-surface to-transparent ${
             canScrollLeft ? "opacity-100" : "opacity-0"
           }`}
           aria-hidden="true"
@@ -315,7 +315,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
 
         {/* Right Faded Blur Indicator */}
         <div
-          className={`absolute right-0 top-0 bottom-0 w-14 z-20 pointer-events-none transition-opacity duration-300 bg-gradient-to-l from-surface via-surface/80 to-transparent backdrop-blur-[2px] ${
+          className={`absolute right-0 top-0 bottom-0 w-14 z-20 pointer-events-none transition-opacity duration-300 bg-gradient-to-l from-surface via-surface/80 to-transparent ${
             canScrollRight ? "opacity-100" : "opacity-0"
           }`}
           aria-hidden="true"
@@ -360,8 +360,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                 onClick={() => setActiveTab(tab.id)}
                 className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 shrink-0 ${
                   isActive
-                    ? "bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40 shadow-[0_2px_12px_rgba(88,170,176,0.18)] font-bold"
-                    : "text-text-muted hover:text-text hover:bg-white/5 border border-transparent"
+                    ? "bg-primary/10 text-primary border border-primary/40 font-medium"
+                    : "text-text-muted hover:text-text hover:bg-surface-offset border border-transparent"
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isActive ? "text-primary" : "opacity-70"}`} />
@@ -370,7 +370,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                   <span
                     className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
                       isActive
-                        ? "bg-primary text-text-inverse font-bold"
+                        ? "bg-primary text-text-inverse font-semibold"
                         : "bg-surface-offset text-text-muted"
                     }`}
                   >
@@ -391,7 +391,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
         {activeTab === "template" && (
           <div className="space-y-6">
             {/* Template Gallery Header & Filter Toolbar */}
-            <div className="p-4 rounded-xl border border-white/10 bg-surface-2/70 space-y-3.5">
+            <div className="p-4 rounded-xl border border-line bg-surface-2/70 space-y-3.5">
 
               {/* Search, Colors Dropdown & Visitor Badge Toggle Row */}
               <div className="flex items-center gap-2 relative flex-wrap sm:flex-nowrap">
@@ -402,7 +402,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                     value={templateSearch}
                     onChange={(e) => setTemplateSearch(e.target.value)}
                     placeholder="Filter templates (e.g. recruiter, terminal, cassette, arcade, devops)..."
-                    className="w-full bg-black/40 border border-white/10 rounded-lg pl-9 pr-8 py-1.5 text-xs text-text placeholder-text-muted focus:outline-none focus:border-primary/50 transition-colors"
+                    className="w-full bg-sunken border border-line rounded-lg pl-9 pr-8 py-1.5 text-xs text-text placeholder-text-muted focus:outline-none focus:border-primary/50 transition-colors"
                   />
                   {templateSearch && (
                     <button
@@ -422,8 +422,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                     onClick={() => setIsColorDropdownOpen((prev) => !prev)}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all duration-200 shrink-0 ${
                       isColorDropdownOpen
-                        ? "bg-primary/20 text-primary border-primary/50 shadow-[0_2px_12px_rgba(88,170,176,0.18)]"
-                        : "bg-surface-offset text-text hover:text-primary hover:border-white/20 border-white/10"
+                        ? "bg-primary/20 text-primary border-primary/50 "
+                        : "bg-surface-offset text-text hover:text-primary hover:border-line-strong border-line"
                     }`}
                     title="Change Stats & Cards Color Palette"
                   >
@@ -434,15 +434,15 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                       return (
                         <div className="flex items-center -space-x-1 shrink-0">
                           <span
-                            className="w-3 h-3 rounded-full border border-black/40 shadow-sm"
+                            className="w-3 h-3 rounded-full border border-line shadow-sm"
                             style={{ backgroundColor: currentTheme.bg }}
                           />
                           <span
-                            className="w-3 h-3 rounded-full border border-black/40 shadow-sm"
+                            className="w-3 h-3 rounded-full border border-line shadow-sm"
                             style={{ backgroundColor: currentTheme.accent }}
                           />
                           <span
-                            className="w-3 h-3 rounded-full border border-black/40 shadow-sm"
+                            className="w-3 h-3 rounded-full border border-line shadow-sm"
                             style={{ backgroundColor: currentTheme.text }}
                           />
                         </div>
@@ -460,9 +460,9 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
 
                   {/* Dropdown Menu */}
                   {isColorDropdownOpen && (
-                    <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 p-3 rounded-2xl bg-surface border border-white/15 shadow-2xl z-50 backdrop-blur-2xl space-y-2 animate-in fade-in zoom-in-95 duration-150">
-                      <div className="flex items-center justify-between pb-2 border-b border-white/10 px-1">
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-text">
+                    <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 p-3 rounded-2xl bg-surface border border-line-strong shadow-2xl z-50 backdrop-blur-2xl space-y-2 animate-in fade-in zoom-in-95 duration-150">
+                      <div className="flex items-center justify-between pb-2 border-b border-line px-1">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-text">
                           <HiSwatch className="w-4 h-4 text-primary" />
                           <span>Stats Cards Palette</span>
                         </div>
@@ -482,22 +482,22 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                               }}
                               className={`flex items-center justify-between p-2 rounded-xl border text-left transition-all duration-150 text-xs ${
                                 isSelected
-                                  ? "border-primary bg-primary/15 text-text font-bold shadow-[0_0_10px_rgba(88,170,176,0.2)] ring-1 ring-primary/40"
-                                  : "border-white/5 bg-surface-2/60 text-text-muted hover:border-white/20 hover:text-text hover:bg-surface-2"
+                                  ? "border-primary bg-primary/15 text-text font-semibold  ring-1 ring-primary/40"
+                                  : "border-line bg-surface-2/60 text-text-muted hover:border-line-strong hover:text-text hover:bg-surface-2"
                               }`}
                             >
                               <div className="flex items-center gap-1.5 min-w-0 pr-1">
                                 <div className="flex items-center -space-x-1 shrink-0">
                                   <span
-                                    className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm"
+                                    className="w-2.5 h-2.5 rounded-full border border-line shadow-sm"
                                     style={{ backgroundColor: theme.bg }}
                                   />
                                   <span
-                                    className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm"
+                                    className="w-2.5 h-2.5 rounded-full border border-line shadow-sm"
                                     style={{ backgroundColor: theme.accent }}
                                   />
                                   <span
-                                    className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm"
+                                    className="w-2.5 h-2.5 rounded-full border border-line shadow-sm"
                                     style={{ backgroundColor: theme.text }}
                                   />
                                 </div>
@@ -525,8 +525,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                   }
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all duration-200 shrink-0 cursor-pointer ${
                     config.extras.showVisitorBadge
-                      ? "bg-gradient-to-b from-primary/25 to-primary/10 text-primary border-primary/40 shadow-[0_2px_12px_rgba(88,170,176,0.18)] font-bold"
-                      : "bg-surface-offset text-text-muted hover:text-text hover:border-white/20 border-white/10"
+                      ? "bg-primary/10 text-primary border-primary/40 font-medium"
+                      : "bg-surface-offset text-text-muted hover:text-text hover:border-line-strong border-line"
                   }`}
                   title={config.extras.showVisitorBadge ? "Profile Views Badge is visible (click to hide)" : "Profile Views Badge is hidden (click to show)"}
                 >
@@ -543,7 +543,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
               <div className="relative overflow-hidden w-full">
                 {/* Left Faded Blur Indicator */}
                 <div
-                  className={`absolute left-0 top-0 bottom-0 w-8 z-10 pointer-events-none transition-opacity duration-300 bg-gradient-to-r from-surface-2 to-transparent backdrop-blur-[1px] ${
+                  className={`absolute left-0 top-0 bottom-0 w-8 z-10 pointer-events-none transition-opacity duration-300 bg-gradient-to-r from-surface-2 to-transparent ${
                     canScrollFiltersLeft ? "opacity-100" : "opacity-0"
                   }`}
                   aria-hidden="true"
@@ -551,7 +551,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
 
                 {/* Right Faded Blur Indicator */}
                 <div
-                  className={`absolute right-0 top-0 bottom-0 w-10 z-10 pointer-events-none transition-opacity duration-300 bg-gradient-to-l from-surface-2 via-surface-2/80 to-transparent backdrop-blur-[1px] ${
+                  className={`absolute right-0 top-0 bottom-0 w-10 z-10 pointer-events-none transition-opacity duration-300 bg-gradient-to-l from-surface-2 via-surface-2/80 to-transparent ${
                     canScrollFiltersRight ? "opacity-100" : "opacity-0"
                   }`}
                   aria-hidden="true"
@@ -584,8 +584,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                       onClick={() => setTemplateCategory(cat.id)}
                       className={`px-3.5 py-1.5 rounded-xl transition-all duration-200 text-xs font-semibold whitespace-nowrap shrink-0 ${
                         templateCategory === cat.id
-                          ? "bg-gradient-to-b from-primary/25 to-primary/10 text-primary border border-primary/40 shadow-[0_2px_12px_rgba(88,170,176,0.18)] font-bold"
-                          : "bg-surface-offset text-text-muted hover:text-text hover:bg-white/10 border border-transparent"
+                          ? "bg-primary/10 text-primary border border-primary/40 font-medium"
+                          : "bg-surface-offset text-text-muted hover:text-text hover:bg-surface-offset border border-transparent"
                       }`}
                     >
                       {cat.label}
@@ -600,7 +600,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-text">
+                  <span className="text-xs font-semibold text-text">
                     Curated Templates ({
                       GITCON_TEMPLATES_CATALOG.filter((t) => {
                         const matchCat = templateCategory === "all" || t.category === templateCategory;
@@ -638,8 +638,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                       }}
                       className={`text-left p-3.5 rounded-xl border transition-all duration-200 relative group flex flex-col justify-between cursor-pointer ${
                         isSelected
-                          ? "border-primary bg-gradient-to-br from-primary/20 via-primary/5 to-surface-2 shadow-[0_0_20px_-5px_rgba(88,170,176,0.35)] ring-1 ring-primary/50"
-                          : "border-white/10 bg-surface-2/60 hover:border-white/25 hover:bg-surface-2 hover:-translate-y-0.5"
+                          ? "border-primary bg-primary/10"
+                          : "border-line bg-surface-2/60 hover:border-line-strong hover:bg-surface-2 hover:-translate-y-0.5"
                       }`}
                     >
                       {/* Active indicator */}
@@ -656,7 +656,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                             className="w-2 h-2 rounded-full shrink-0"
                             style={{ backgroundColor: tpl.accentColor }}
                           />
-                          <strong className="font-bold text-text text-xs group-hover:text-primary transition-colors truncate">
+                          <strong className="font-semibold text-text text-xs group-hover:text-primary transition-colors truncate">
                             {tpl.name}
                           </strong>
                         </div>
@@ -666,9 +666,9 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                       </div>
 
                       {/* Card Bottom Pill */}
-                      <div className="mt-2 flex items-center justify-between pt-2 border-t border-white/5">
+                      <div className="mt-2 flex items-center justify-between pt-2 border-t border-line">
                         <span
-                          className={`text-[9px] font-bold px-2 py-0.5 rounded border uppercase ${tpl.badgeColor}`}
+                          className={`text-[9px] font-semibold px-2 py-0.5 rounded border ${tpl.badgeColor}`}
                         >
                           {tpl.badge}
                         </span>
@@ -676,7 +676,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                         {/* For anime-shinobi, replace Apply button with interactive Boy / Girl variant pills directly inside card */}
                         {tpl.id === "anime-shinobi" ? (
                           <div
-                            className="flex items-center gap-1 bg-surface-1/90 p-0.5 rounded-lg border border-white/10"
+                            className="flex items-center gap-1 bg-surface-1/90 p-0.5 rounded-lg border border-line"
                             onClick={(e) => e.stopPropagation()}
                           >
                             <button
@@ -686,10 +686,10 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                                 if (!isSelected) update("template", "anime-shinobi");
                                 update("animeVariant", "boy");
                               }}
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                              className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                                 (config.animeVariant || "boy") === "boy" && isSelected
-                                  ? "bg-orange-500 text-black shadow-sm"
-                                  : "text-text-muted hover:text-orange-400 hover:bg-white/5"
+                                  ? "bg-warn text-black shadow-sm"
+                                  : "text-text-muted hover:text-warn hover:bg-surface-offset"
                               }`}
                             >
                               <span>🥷</span>
@@ -702,10 +702,10 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                                 if (!isSelected) update("template", "anime-shinobi");
                                 update("animeVariant", "girl");
                               }}
-                              className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                              className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                                 config.animeVariant === "girl" && isSelected
-                                  ? "bg-orange-500 text-black shadow-sm"
-                                  : "text-text-muted hover:text-orange-400 hover:bg-white/5"
+                                  ? "bg-warn text-black shadow-sm"
+                                  : "text-text-muted hover:text-warn hover:bg-surface-offset"
                               }`}
                             >
                               <span>🌸</span>
@@ -714,7 +714,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                           </div>
                         ) : tpl.id === "harry-potter" ? (
                           <div
-                            className="flex items-center gap-1 bg-surface-1/90 p-0.5 rounded-lg border border-amber-500/20"
+                            className="flex items-center gap-1 bg-surface-1/90 p-0.5 rounded-lg border border-warn/20"
                             onClick={(e) => e.stopPropagation()}
                           >
                             <button
@@ -724,10 +724,10 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                                 if (!isSelected) update("template", "harry-potter");
                                 update("animeVariant", "boy");
                               }}
-                              className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all flex items-center gap-0.5 cursor-pointer ${
+                              className={`px-1.5 py-0.5 rounded text-[10px] font-semibold transition-all flex items-center gap-0.5 cursor-pointer ${
                                 (config.animeVariant || "boy") === "boy" && isSelected
-                                  ? "bg-amber-400 text-black shadow-sm"
-                                  : "text-text-muted hover:text-amber-300 hover:bg-white/5"
+                                  ? "bg-warn text-black shadow-sm"
+                                  : "text-text-muted hover:text-warn hover:bg-surface-offset"
                               }`}
                             >
                               <span>🧙‍♂️</span>
@@ -740,10 +740,10 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                                 if (!isSelected) update("template", "harry-potter");
                                 update("animeVariant", "girl");
                               }}
-                              className={`px-1.5 py-0.5 rounded text-[10px] font-bold transition-all flex items-center gap-0.5 cursor-pointer ${
+                              className={`px-1.5 py-0.5 rounded text-[10px] font-semibold transition-all flex items-center gap-0.5 cursor-pointer ${
                                 config.animeVariant === "girl" && isSelected
-                                  ? "bg-amber-400 text-black shadow-sm"
-                                  : "text-text-muted hover:text-amber-300 hover:bg-white/5"
+                                  ? "bg-warn text-black shadow-sm"
+                                  : "text-text-muted hover:text-warn hover:bg-surface-offset"
                               }`}
                             >
                               <span>🧙‍♀️</span>
@@ -764,21 +764,21 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
 
             {/* Hogwarts House Selector (when Hogwarts Lumos Arc is active) */}
             {config.template === "harry-potter" && (
-              <div className="p-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-950/20 via-surface-2 to-surface-1">
+              <div className="p-4 rounded-xl border border-warn/30 bg-surface-2">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <span className="text-base">🏰</span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    <span className="text-xs font-semibold text-warn">
                       Hogwarts House Sorting
                     </span>
                   </div>
-                  <span className="text-[10px] text-amber-400/80 font-mono">Sorting Hat Active</span>
+                  <span className="text-[10px] text-warn/80 font-mono">Sorting Hat Active</span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
-                    { id: "gryffindor", name: "Gryffindor", crest: "🦁", color: "from-red-950/80 to-amber-950/80 border-amber-500" },
-                    { id: "slytherin", name: "Slytherin", crest: "🐍", color: "from-emerald-950/80 to-slate-900 border-emerald-500" },
+                    { id: "gryffindor", name: "Gryffindor", crest: "🦁", color: "from-red-950/80 to-amber-950/80 border-warn" },
+                    { id: "slytherin", name: "Slytherin", crest: "🐍", color: "from-emerald-950/80 to-slate-900 border-pos" },
                     { id: "ravenclaw", name: "Ravenclaw", crest: "🦅", color: "from-blue-950/80 to-indigo-950/80 border-sky-400" },
                     { id: "hufflepuff", name: "Hufflepuff", crest: "🦡", color: "from-yellow-950/80 to-amber-950/80 border-yellow-500" },
                   ].map((h) => {
@@ -790,13 +790,13 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                         onClick={() => update("potterHouse", h.id)}
                         className={`p-2.5 rounded-lg border text-left transition-all flex items-center gap-2 cursor-pointer bg-gradient-to-br ${
                           isHouseSelected
-                            ? `${h.color} ring-1 ring-amber-400 shadow-[0_0_15px_-3px_rgba(217,119,6,0.35)]`
-                            : "border-white/10 hover:border-white/20 bg-surface-2/60"
+                            ? `${h.color} ring-1 ring-warn `
+                            : "border-line hover:border-line-strong bg-surface-2/60"
                         }`}
                       >
                         <span className="text-xl">{h.crest}</span>
                         <div>
-                          <strong className="block text-[11px] font-bold text-text">{h.name}</strong>
+                          <strong className="block text-[11px] font-semibold text-text">{h.name}</strong>
                           <span className="text-[9px] text-text-muted">House</span>
                         </div>
                       </button>
@@ -812,7 +812,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-text-muted" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
+                    <span className="text-xs font-semibold text-text-muted">
                       Base Presets
                     </span>
                   </div>
@@ -829,8 +829,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                         onClick={() => update("template", tpl.id)}
                         className={`text-left p-3 rounded-xl border transition-all duration-200 relative group flex flex-col justify-between ${
                           isSelected
-                            ? "border-primary bg-gradient-to-br from-primary/15 via-primary/5 to-transparent ring-1 ring-primary/40"
-                            : "border-white/10 bg-surface-2/40 hover:border-white/20 hover:bg-surface-2"
+                            ? "border-primary bg-primary/10"
+                            : "border-line bg-surface-2/40 hover:border-line-strong hover:bg-surface-2"
                         }`}
                       >
                         {isSelected && (
@@ -842,7 +842,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                         {renderMiniWireframe(tpl.layoutType)}
 
                         <div>
-                          <strong className="font-bold text-text text-xs group-hover:text-primary transition-colors">
+                          <strong className="font-semibold text-text text-xs group-hover:text-primary transition-colors">
                             {tpl.title}
                           </strong>
                           <p className="text-[11px] text-text-muted leading-relaxed line-clamp-1 mt-0.5">
@@ -865,7 +865,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-text-muted mb-1.5">
+                <label className="block text-xs font-semibold text-text-muted mb-1.5">
                   Greeting Phrase
                 </label>
                 <div className="relative">
@@ -873,51 +873,51 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                     type="text"
                     value={config.header.greeting}
                     onChange={(e) => updateHeader("greeting", e.target.value)}
-                    className="w-full pl-3.5 pr-4 py-2.5 rounded-xl bg-surface-2 border border-white/10 text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                    className="w-full pl-3.5 pr-4 py-2.5 rounded-xl bg-surface-2 border border-line text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
                     placeholder="Hi there 👋, I'm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-text-muted mb-1.5">
+                <label className="block text-xs font-semibold text-text-muted mb-1.5">
                   Display Name
                 </label>
                 <input
                   type="text"
                   value={config.header.name}
                   onChange={(e) => updateHeader("name", e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-2 border border-white/10 text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-2 border border-line text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
                   placeholder="Your Name"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-text-muted mb-1.5">
+              <label className="block text-xs font-semibold text-text-muted mb-1.5">
                 Subtitle / Headline
               </label>
               <input
                 type="text"
                 value={config.header.title}
                 onChange={(e) => updateHeader("title", e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-2 border border-white/10 text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-2 border border-line text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
                 placeholder="Full Stack Developer & Open Source Contributor"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               <div>
-                <label className="block text-xs font-bold text-text-muted mb-1.5">
+                <label className="block text-xs font-semibold text-text-muted mb-1.5">
                   Header Alignment
                 </label>
-                <div className="flex gap-2 p-1 rounded-xl bg-surface-2 border border-white/10">
+                <div className="flex gap-2 p-1 rounded-xl bg-surface-2 border border-line">
                   <button
                     type="button"
                     onClick={() => updateHeader("align", "center")}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       config.header.align === "center"
-                        ? "bg-primary text-text-inverse font-bold shadow-sm"
+                        ? "bg-primary text-text-inverse font-semibold shadow-sm"
                         : "text-text-muted hover:text-text"
                     }`}
                   >
@@ -928,7 +928,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                     onClick={() => updateHeader("align", "left")}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                       config.header.align === "left"
-                        ? "bg-primary text-text-inverse font-bold shadow-sm"
+                        ? "bg-primary text-text-inverse font-semibold shadow-sm"
                         : "text-text-muted hover:text-text"
                     }`}
                   >
@@ -938,10 +938,10 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-text-muted mb-1.5">
+                <label className="block text-xs font-semibold text-text-muted mb-1.5">
                   Avatar Display
                 </label>
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-surface-2 border border-white/10">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-surface-2 border border-line">
                   <div className="flex items-center gap-2">
                     {profile.avatarUrl ? (
                       <img
@@ -964,14 +964,14 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
             </div>
 
             {/* Dynamic Typing Banner Settings */}
-            <div className="p-4 rounded-xl bg-surface-2/60 border border-white/10 space-y-3">
+            <div className="p-4 rounded-xl bg-surface-2/60 border border-line space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-primary/10 text-primary">
                     <HiCommandLine className="w-4 h-4" />
                   </div>
                   <div>
-                    <strong className="text-xs font-bold text-text block">
+                    <strong className="text-xs font-semibold text-text block">
                       Dynamic Typing SVG Banner
                     </strong>
                     <span className="text-[11px] text-text-muted">
@@ -986,7 +986,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
               </div>
 
               {config.header.typingEffect && (
-                <div className="space-y-2 pt-2 border-t border-white/5">
+                <div className="space-y-2 pt-2 border-t border-line">
                   <label className="block text-xs text-text-muted font-medium">
                     Typing lines (one phrase per line):
                   </label>
@@ -999,7 +999,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                         e.target.value.split("\n").filter((l) => l.trim().length > 0)
                       )
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 text-text text-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 font-mono leading-relaxed"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-line text-text text-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 font-mono leading-relaxed"
                     placeholder="Enter lines..."
                   />
                 </div>
@@ -1013,10 +1013,10 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
             ========================================================================= */}
         {activeTab === "about" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/80 border border-white/10">
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/80 border border-line">
               <div className="flex items-center gap-2.5">
                 <HiBriefcase className="w-4 h-4 text-primary" />
-                <span className="font-bold text-text text-xs">Include About Me Section</span>
+                <span className="font-semibold text-text text-xs">Include About Me Section</span>
               </div>
               <ToggleSwitch
                 checked={config.aboutMe.show}
@@ -1027,14 +1027,14 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
             {config.aboutMe.show && (
               <div className="space-y-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-text-muted mb-1.5">
+                  <label className="block text-xs font-semibold text-text-muted mb-1.5">
                     Bio Description
                   </label>
                   <textarea
                     rows={3}
                     value={config.aboutMe.bio}
                     onChange={(e) => updateAbout("bio", e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-2 border border-white/10 text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all leading-relaxed"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-surface-2 border border-line text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all leading-relaxed"
                     placeholder="Write a brief introduction about yourself..."
                   />
                 </div>
@@ -1056,7 +1056,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                         type="text"
                         value={config.aboutMe[field.key]}
                         onChange={(e) => updateAbout(field.key, e.target.value)}
-                        className="w-full px-3.5 py-2 rounded-xl bg-surface-2 border border-white/10 text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                        className="w-full px-3.5 py-2 rounded-xl bg-surface-2 border border-line text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
                         placeholder={field.placeholder}
                       />
                     </div>
@@ -1072,16 +1072,16 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
             ========================================================================= */}
         {activeTab === "skills" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3 flex-wrap p-3 rounded-xl bg-surface-2/80 border border-white/10">
+            <div className="flex items-center justify-between gap-3 flex-wrap p-3 rounded-xl bg-surface-2/80 border border-line">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-text-muted">Style:</span>
-                <div className="flex gap-1 p-0.5 rounded-lg bg-surface border border-white/10">
+                <span className="text-xs font-semibold text-text-muted">Style:</span>
+                <div className="flex gap-1 p-0.5 rounded-lg bg-surface border border-line">
                   <button
                     type="button"
                     onClick={() => updateSkills("badgeStyle", "shields")}
                     className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
                       config.skills.badgeStyle === "shields"
-                        ? "bg-primary text-text-inverse font-bold shadow-sm"
+                        ? "bg-primary text-text-inverse font-semibold shadow-sm"
                         : "text-text-muted hover:text-text"
                     }`}
                   >
@@ -1092,7 +1092,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                     onClick={() => updateSkills("badgeStyle", "skillicons")}
                     className={`px-3 py-1 rounded-md text-xs font-semibold transition-all ${
                       config.skills.badgeStyle === "skillicons"
-                        ? "bg-primary text-text-inverse font-bold shadow-sm"
+                        ? "bg-primary text-text-inverse font-semibold shadow-sm"
                         : "text-text-muted hover:text-text"
                     }`}
                   >
@@ -1102,13 +1102,13 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-primary font-mono font-bold">
+                <span className="text-primary font-mono font-semibold">
                   {config.skills.selectedSkills.length} selected
                 </span>
                 <button
                   type="button"
                   onClick={() => updateSkills("selectedSkills", [])}
-                  className="text-text-muted hover:text-rose-400 transition-colors text-xs"
+                  className="text-text-muted hover:text-neg transition-colors text-xs"
                 >
                   Clear all
                 </button>
@@ -1124,7 +1124,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                   value={skillSearch}
                   onChange={(e) => setSkillSearch(e.target.value)}
                   placeholder="Filter skills (e.g. React, Rust, Docker)..."
-                  className="w-full pl-10 pr-9 py-2 rounded-xl bg-surface-2 border border-white/10 text-text text-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30"
+                  className="w-full pl-10 pr-9 py-2 rounded-xl bg-surface-2 border border-line text-text text-xs focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30"
                 />
                 {skillSearch && (
                   <button
@@ -1153,8 +1153,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                     onClick={() => setSkillCategory(cat.id)}
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition-all shrink-0 ${
                       skillCategory === cat.id
-                        ? "bg-primary/20 text-primary border border-primary/40 font-bold"
-                        : "bg-surface-2 text-text-muted hover:text-text border border-white/5"
+                        ? "bg-primary/20 text-primary border border-primary/40 font-semibold"
+                        : "bg-surface-2 text-text-muted hover:text-text border border-line"
                     }`}
                   >
                     {cat.label}
@@ -1174,8 +1174,8 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                     onClick={() => toggleSkill(skill.id)}
                     className={`flex items-center justify-between p-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 ${
                       isSelected
-                        ? "bg-primary/15 border-primary/50 text-text shadow-[0_0_10px_rgba(88,170,176,0.15)] ring-1 ring-primary/30"
-                        : "bg-surface-2/60 border-white/5 text-text-muted hover:border-white/20 hover:text-text hover:bg-surface-2"
+                        ? "bg-primary/15 border-primary/50 text-text  ring-1 ring-primary/30"
+                        : "bg-surface-2/60 border-line text-text-muted hover:border-line-strong hover:text-text hover:bg-surface-2"
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate">
@@ -1199,13 +1199,13 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
         {activeTab === "stats" && (
           <div className="space-y-3.5">
             {/* Spotlight Gitcon Badge */}
-            <div className="p-4 rounded-xl bg-gradient-to-r from-primary/15 via-primary/5 to-transparent border border-primary/30 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-surface-2 border border-line flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-primary/20 text-primary shrink-0">
                   <HiSparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <strong className="text-sm font-bold text-primary block">
+                  <strong className="text-sm font-semibold text-primary block">
                     Gitcon Profile & Momentum Badge
                   </strong>
                   <p className="text-xs text-text-muted mt-0.5">
@@ -1256,14 +1256,14 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                 return (
                   <div
                     key={card.key}
-                    className="p-3.5 rounded-xl bg-surface-2/60 border border-white/10 hover:border-white/20 transition-all flex items-center justify-between"
+                    className="p-3.5 rounded-xl bg-surface-2/60 border border-line hover:border-line-strong transition-all flex items-center justify-between"
                   >
                     <div className="flex items-center gap-3">
                       <div className="p-2 rounded-lg bg-surface text-text-muted">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div>
-                        <strong className="text-xs font-bold text-text block">
+                        <strong className="text-xs font-semibold text-text block">
                           {card.title}
                         </strong>
                         <span className="text-[11px] text-text-muted">{card.sub}</span>
@@ -1285,11 +1285,11 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
             ========================================================================= */}
         {activeTab === "repos" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/80 border border-white/10">
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/80 border border-line">
               <div className="flex items-center gap-2.5">
                 <HiFolder className="w-4 h-4 text-primary" />
                 <div>
-                  <span className="font-bold text-text text-xs block">
+                  <span className="font-semibold text-text text-xs block">
                     Featured Projects Section
                   </span>
                   <span className="text-[11px] text-text-muted">
@@ -1310,7 +1310,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
 
             {config.featuredRepos.show && (
               <div className="space-y-2">
-                <span className="text-xs font-bold text-text-muted uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-text-muted block">
                   Select repositories to include:
                 </span>
                 {config.featuredRepos.repos.length === 0 ? (
@@ -1321,15 +1321,15 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                   config.featuredRepos.repos.map((repo, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/60 border border-white/10 hover:border-white/20 transition-all"
+                      className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/60 border border-line hover:border-line-strong transition-all"
                     >
                       <div className="min-w-0 pr-3">
                         <div className="flex items-center gap-2">
-                          <strong className="text-xs font-bold text-text truncate">
+                          <strong className="text-xs font-semibold text-text truncate">
                             {repo.name}
                           </strong>
                           {repo.stars > 0 && (
-                            <span className="text-[10px] font-mono text-amber-400">
+                            <span className="text-[10px] font-mono text-warn">
                               ⭐ {repo.stars}
                             </span>
                           )}
@@ -1363,10 +1363,10 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
             ========================================================================= */}
         {activeTab === "socials" && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/80 border border-white/10">
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-surface-2/80 border border-line">
               <div className="flex items-center gap-2.5">
                 <HiShare className="w-4 h-4 text-primary" />
-                <span className="font-bold text-text text-xs">
+                <span className="font-semibold text-text text-xs">
                   Include Social & Contact Badges
                 </span>
               </div>
@@ -1396,7 +1396,7 @@ export function ReadmeControls({ config, profile, onChange }: ReadmeControlsProp
                       type="text"
                       value={config.socials[s.key]}
                       onChange={(e) => updateSocials(s.key, e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl bg-surface-2 border border-white/10 text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
+                      className="w-full px-3.5 py-2 rounded-xl bg-surface-2 border border-line text-text text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all"
                       placeholder={s.placeholder}
                     />
                   </div>

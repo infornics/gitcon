@@ -1,3 +1,4 @@
+import type React from "react";
 import { Analytics, IOSS, Rhythm } from "@/components/home";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "revine";
@@ -13,7 +14,7 @@ import {
 
 export default function Home() {
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState("Enter a username and load the graph.");
+  const [status, setStatus] = useState("Loading…");
   const [userData, setUserData] = useState<GithubUserData | null>(null);
   const [series, setSeries] = useState<Array<{ date: string; count: number }>>(
     [],
@@ -122,31 +123,53 @@ export default function Home() {
     });
   };
 
+  const [heroQuery, setHeroQuery] = useState("");
+  const handleHeroSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const val = heroQuery.trim();
+    if (!val) return;
+    window.location.href = `/search?q=${encodeURIComponent(val)}`;
+  };
+
+  const previewName = userData?.name || userData?.login || "rachit-bharadwaj";
+
   return (
     <>
       <main>
         <section className="hero">
           <div>
-            <div className="eyebrow">GitHub activity dashboard</div>
+            <div className="eyebrow">
+              <span className="cells" aria-hidden="true">
+                <i /><i /><i /><i /><i />
+              </span>
+              GitHub activity dashboard
+            </div>
             <h1 className="tracker-title">
-              Deep-dive into your GitHub momentum and coding DNA.
+              Any GitHub profile, read as a dashboard
             </h1>
-            <p>
-              Explore beautiful analytics for any GitHub user. Track streaks,
-              analyze repository impact, and discover technology stacks at a
-              glance.
+            <p className="lede">
+              Streaks, repository impact and language mix for any username, in
+              one view.
             </p>
-            <div className="hero-actions">
-              <button
-                className="btn btn-primary"
-                onClick={() =>
-                  document.getElementById("global-search-input")?.focus()
-                }
-              >
-                Visualize now
+            <form className="hero-search" onSubmit={handleHeroSearch} role="search">
+              <input
+                type="text"
+                value={heroQuery}
+                onChange={(e) => setHeroQuery(e.target.value)}
+                placeholder="GitHub username or owner/repo"
+                aria-label="GitHub username or repository"
+                autoComplete="off"
+                spellCheck={false}
+              />
+              <button type="submit" className="btn btn-primary">
+                View profile
               </button>
+            </form>
+            <div className="hero-meta">
+              <span>Try</span>
+              <Link href="/user/torvalds">torvalds</Link>
+              <Link href="/user/rachit-bharadwaj">rachit-bharadwaj</Link>
               <a
-                className="btn btn-secondary"
                 href="https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -155,31 +178,29 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <aside className="hero-card">
+
+          <aside className="hero-card" aria-label="Preview of a contribution graph">
             <div className="hero-card-header">
-              <div className="flex items-center gap-3">
-                {userData?.avatarUrl && (
+              <div className="who">
+                {userData?.avatarUrl ? (
                   <img
                     src={userData.avatarUrl}
-                    alt={userData.login}
-                    className="w-10 h-10 rounded-full border border-white/10"
+                    alt=""
+                    className="avatar"
                   />
+                ) : (
+                  <div className="avatar skeleton" />
                 )}
-                <div>
-                  <div className="label">Preview snapshot</div>
-                  <div className="value">
-                    {userData?.name || userData?.login || "rachit-bharadwaj"}
-                  </div>
-                  {userData && (
-                    <Link
-                      href={`/user/${userData.login}`}
-                      className="text-xs text-primary underline mt-1 block"
-                    >
-                      View full profile →
-                    </Link>
-                  )}
+                <div className="min-w-0">
+                  <div className="who-name">{previewName}</div>
+                  <div className="who-sub">past 12 months</div>
                 </div>
               </div>
+              {userData && (
+                <Link href={`/user/${userData.login}`} className="link-quiet">
+                  Open profile
+                </Link>
+              )}
             </div>
             <div className="graph-wrap" ref={graphWrapRef}>
               <ContributionGrid
@@ -190,46 +211,58 @@ export default function Home() {
                 onLeave={() => setTooltip((p) => ({ ...p, show: false }))}
               />
             </div>
+            <div className="legend">
+              <span>Less</span>
+              <span className="legend-scale" aria-hidden="true">
+                <span className="lvl-0" />
+                <span className="lvl-1" />
+                <span className="lvl-2" />
+                <span className="lvl-3" />
+                <span className="lvl-4" />
+              </span>
+              <span>More</span>
+            </div>
             <div className="mini-kpis">
               <StatCard
-                label="Total (past 1 year)"
+                label="Total, past year"
                 value={stats.total.toLocaleString()}
                 isMini
               />
-              <StatCard label="Longest streak" value={stats.longest} isMini />
+              <StatCard label="Longest streak" value={`${stats.longest} ${stats.longest === 1 ? "day" : "days"}`} isMini />
+              <StatCard label="Current streak" value={`${stats.current} ${stats.current === 1 ? "day" : "days"}`} isMini />
             </div>
           </aside>
         </section>
 
-        <section className="mt-16 p-8 rounded-2xl bg-gradient-to-r from-primary/10 via-surface-2 to-surface border border-primary/20 flex flex-col md:flex-row items-center justify-between gap-6">
+        <section className="feature-row">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
-              New Feature
-            </div>
-            <h2 className="text-2xl font-bold font-display">
-              Repository Stats Analyzer
-            </h2>
-            <p className="text-sm opacity-70 mt-1 max-w-xl">
-              Inspect open-source repositories in real time. Analyze stars,
-              forks, open issues, language breakdown, and project metadata.
+            <h2>Repository stats</h2>
+            <p>
+              Inspect any open source repository: stars, forks, open issues,
+              language breakdown and project details.
             </p>
           </div>
-          <Link
-            href="/repo"
-            className="btn btn-primary shrink-0 text-sm font-bold px-6 py-3 rounded-full"
-          >
-            Explore Repo Stats →
+          <Link href="/repo" className="btn btn-secondary shrink-0">
+            Open repo stats
           </Link>
         </section>
 
-        <section className="mt-20 scroll-mt-24" id="leaderboard">
+        <section className="section" id="leaderboard">
           <Leaderboard />
         </section>
 
-        <section className="workspace-wide mt-20" id="tracker">
-          <Rhythm />
-
-          <Analytics />
+        <section className="section" id="tracker">
+          <div className="section-head">
+            <h2>Beyond the contribution graph</h2>
+            <p>
+              Every profile also shows weekly habits, hourly focus, the
+              languages you use and the accounts you contribute to.
+            </p>
+          </div>
+          <div className="capability-grid">
+            <Rhythm />
+            <Analytics />
+          </div>
         </section>
 
         <IOSS />
