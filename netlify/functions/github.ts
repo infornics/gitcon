@@ -1,3 +1,7 @@
+export const config = {
+  path: "/api/github/*",
+};
+
 export default async (req: Request) => {
   const url = new URL(req.url);
   // Strip either /api/github or /.netlify/functions/github prefix

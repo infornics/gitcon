@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "revine dev",
+    "dev": "concurrently \"revine dev\" \"tsx server/index.ts\"",
     "build": "revine build",
     "preview": "revine preview",
     "server": "tsx server/index.ts"
@@ -27,6 +27,7 @@
     "@types/node": "^25.5.2",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
+    "concurrently": "^10.1.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.16",
     "typescript": "^5.3.3"
