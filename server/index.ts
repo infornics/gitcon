@@ -9,11 +9,8 @@ const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 
-app.all("/api/github/*", async (req: Request, res: Response) => {
-  const targetPath = (req.params[0] as string) || "";
-  const queryIndex = req.originalUrl.indexOf("?");
-  const queryString = queryIndex !== -1 ? req.originalUrl.slice(queryIndex) : "";
-  const targetUrl = `https://api.github.com/${targetPath}${queryString}`;
+app.use("/api/github", async (req: Request, res: Response) => {
+  const targetUrl = `https://api.github.com${req.url}`;
 
   const clientAuth = req.headers.authorization;
   const authHeader = clientAuth || (GITHUB_TOKEN ? `Bearer ${GITHUB_TOKEN}` : "");
