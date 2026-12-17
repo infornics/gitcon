@@ -1,4 +1,4 @@
-import { getGithubToken, hasCustomGithubToken } from "./github";
+import { GITHUB_API_BASE, getGithubToken, hasCustomGithubToken } from "./github";
 import { generateExtendedTemplate } from "./templateGenerators";
 
 export type ReadmeTemplate = string;
@@ -280,7 +280,7 @@ export async function fetchReadmeData(username: string): Promise<ReadmeProfileDa
         }
       `;
 
-      const res = await fetch("https://api.github.com/graphql", {
+      const res = await fetch(`${GITHUB_API_BASE}/graphql`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -400,7 +400,7 @@ export async function fetchReadmeData(username: string): Promise<ReadmeProfileDa
   }
 
   // REST API fallback
-  const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+  const userRes = await fetch(`${GITHUB_API_BASE}/users/${encodeURIComponent(username)}`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
 
@@ -414,7 +414,7 @@ export async function fetchReadmeData(username: string): Promise<ReadmeProfileDa
   let reposData: any[] = [];
   try {
     const reposRes = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=stars&per_page=8`,
+      `${GITHUB_API_BASE}/users/${encodeURIComponent(username)}/repos?sort=stars&per_page=8`,
       {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       }

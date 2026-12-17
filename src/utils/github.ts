@@ -62,6 +62,10 @@ export function clearRevineCache() {
   }
 }
 
+export const GITHUB_API_BASE =
+  ((import.meta as any).env?.REVINE_PUBLIC_API_URL || "http://localhost:3001").replace(/\/$/, "") +
+  "/api/github";
+
 export function getGithubToken(): string {
   if (typeof window !== "undefined") {
     // One-time cache purge for PAT users to remove legacy cached public data
@@ -72,7 +76,7 @@ export function getGithubToken(): string {
     const userToken = localStorage.getItem("gitcon_pat")?.trim();
     if (userToken) return userToken;
   }
-  return (import.meta as any).env.REVINE_PUBLIC_GITHUB_TOKEN || "";
+  return "";
 }
 
 export function setGithubToken(token: string) {
@@ -261,7 +265,7 @@ export async function fetchContributions(username: string, daysBack: number) {
 
   let response;
   try {
-    response = await revineFetch("https://api.github.com/graphql", {
+    response = await revineFetch(`${GITHUB_API_BASE}/graphql`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -325,7 +329,7 @@ export async function fetchGlobalLeaderboard(
   let searchData;
   try {
     searchData = await revineFetch(
-      `https://api.github.com/search/users?q=type:user&sort=followers&order=desc&per_page=${count}`,
+      `${GITHUB_API_BASE}/search/users?q=type:user&sort=followers&order=desc&per_page=${count}`,
       {
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -517,7 +521,7 @@ export async function fetchRepoStats(
   const token = getGithubToken();
   let response;
   try {
-    response = await revineFetch("https://api.github.com/graphql", {
+    response = await revineFetch(`${GITHUB_API_BASE}/graphql`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -561,7 +565,7 @@ export async function fetchRepoStats(
     threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
     const sinceISO = threeMonthsAgo.toISOString();
     const resRecent = await fetch(
-      `https://api.github.com/repos/${owner}/${name}/commits?since=${sinceISO}&per_page=1`,
+      `${GITHUB_API_BASE}/repos/${owner}/${name}/commits?since=${sinceISO}&per_page=1`,
       {
         headers: {
           "User-Agent": "Gitcon",
@@ -615,7 +619,7 @@ export async function fetchRepoContributors(
   try {
     // 1. Fetch main contributors list
     const res = await revineFetch(
-      `https://api.github.com/repos/${owner}/${name}/contributors?per_page=${limit}`,
+      `${GITHUB_API_BASE}/repos/${owner}/${name}/contributors?per_page=${limit}`,
       {
         headers: {
           "User-Agent": "Gitcon",
@@ -633,7 +637,7 @@ export async function fetchRepoContributors(
     for (let attempt = 0; attempt < 6; attempt++) {
       try {
         const statsRes = await fetch(
-          `https://api.github.com/repos/${owner}/${name}/stats/contributors`,
+          `${GITHUB_API_BASE}/repos/${owner}/${name}/stats/contributors`,
           {
             headers: {
               "User-Agent": "Gitcon",
@@ -686,7 +690,7 @@ export async function fetchRepoContributors(
       if (!branchHint) {
         try {
           const repoInfo = await revineFetch(
-            `https://api.github.com/repos/${owner}/${name}`,
+            `${GITHUB_API_BASE}/repos/${owner}/${name}`,
             {
               headers: {
                 "User-Agent": "Gitcon",
@@ -703,7 +707,7 @@ export async function fetchRepoContributors(
       }
 
       let treeData = await revineFetch(
-        `https://api.github.com/repos/${owner}/${name}/git/trees/${defaultBranch}?recursive=1`,
+        `${GITHUB_API_BASE}/repos/${owner}/${name}/git/trees/${defaultBranch}?recursive=1`,
         {
           headers: {
             "User-Agent": "Gitcon",
@@ -716,7 +720,7 @@ export async function fetchRepoContributors(
 
       if (!Array.isArray(treeData?.tree) && defaultBranch !== "master") {
         treeData = await revineFetch(
-          `https://api.github.com/repos/${owner}/${name}/git/trees/master?recursive=1`,
+          `${GITHUB_API_BASE}/repos/${owner}/${name}/git/trees/master?recursive=1`,
           {
             headers: {
               "User-Agent": "Gitcon",
@@ -768,7 +772,7 @@ export async function fetchRepoContributors(
         }
       `;
 
-      const gqlRes = await revineFetch("https://api.github.com/graphql", {
+      const gqlRes = await revineFetch(`${GITHUB_API_BASE}/graphql`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -815,7 +819,7 @@ export async function fetchRepoContributors(
         let name = c.login;
         try {
           const uDetail = await revineFetch(
-            `https://api.github.com/users/${c.login}`,
+            `${GITHUB_API_BASE}/users/${c.login}`,
             {
               headers: {
                 "User-Agent": "Gitcon",
@@ -942,7 +946,7 @@ export async function searchGithubUsers(
   const token = getGithubToken();
   const encodedQuery = encodeURIComponent(query);
   const response = await revineFetch(
-    `https://api.github.com/search/users?q=${encodedQuery}&page=${page}&per_page=${perPage}`,
+    `${GITHUB_API_BASE}/search/users?q=${encodedQuery}&page=${page}&per_page=${perPage}`,
     {
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -959,7 +963,7 @@ export async function searchGithubUsers(
     rawData.items.map(async (user) => {
       try {
         const uDetail = await revineFetch(
-          `https://api.github.com/users/${user.login}`,
+          `${GITHUB_API_BASE}/users/${user.login}`,
           {
             headers: {
               ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -996,7 +1000,7 @@ export async function searchGithubRepos(
   const encodedQuery = encodeURIComponent(query);
   try {
     const response = (await revineFetch(
-      `https://api.github.com/search/repositories?q=${encodedQuery}&page=${page}&per_page=${perPage}`,
+      `${GITHUB_API_BASE}/search/repositories?q=${encodedQuery}&page=${page}&per_page=${perPage}`,
       {
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -1013,7 +1017,7 @@ export async function searchGithubRepos(
     if (token) {
       try {
         const userReposData = await revineFetch(
-          `https://api.github.com/user/repos?per_page=100&sort=updated`,
+          `${GITHUB_API_BASE}/user/repos?per_page=100&sort=updated`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -1058,7 +1062,7 @@ export async function fetchTopStarredRepos(
 ): Promise<RepoSearchResult> {
   const token = getGithubToken();
   const response = await revineFetch(
-    `https://api.github.com/search/repositories?q=stars:>10000&sort=stars&order=desc&per_page=${count}`,
+    `${GITHUB_API_BASE}/search/repositories?q=stars:>10000&sort=stars&order=desc&per_page=${count}`,
     {
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -1076,7 +1080,7 @@ export async function fetchTopForkedRepos(
 ): Promise<RepoSearchResult> {
   const token = getGithubToken();
   const response = await revineFetch(
-    `https://api.github.com/search/repositories?q=forks:>5000&sort=forks&order=desc&per_page=${count}`,
+    `${GITHUB_API_BASE}/search/repositories?q=forks:>5000&sort=forks&order=desc&per_page=${count}`,
     {
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -1097,7 +1101,7 @@ export async function fetchOrgRepos(
   let rawRepos: any[] = [];
   try {
     const data = await revineFetch(
-      `https://api.github.com/users/${org}/repos?type=all&per_page=100`,
+      `${GITHUB_API_BASE}/users/${org}/repos?type=all&per_page=100`,
       {
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -1110,7 +1114,7 @@ export async function fetchOrgRepos(
   } catch (err) {
     try {
       const data = await revineFetch(
-        `https://api.github.com/orgs/${org}/repos?type=all&per_page=100`,
+        `${GITHUB_API_BASE}/orgs/${org}/repos?type=all&per_page=100`,
         {
           headers: {
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -1135,7 +1139,7 @@ export async function fetchOrgRepos(
       try {
         // Fetch total commits
         const resTotal = await fetch(
-          `https://api.github.com/repos/${repo.owner.login}/${repo.name}/commits?per_page=1`,
+          `${GITHUB_API_BASE}/repos/${repo.owner.login}/${repo.name}/commits?per_page=1`,
           {
             headers: {
               "User-Agent": "Gitcon",
@@ -1157,7 +1161,7 @@ export async function fetchOrgRepos(
 
         // Fetch commits in past 3 months
         const resRecent = await fetch(
-          `https://api.github.com/repos/${repo.owner.login}/${repo.name}/commits?since=${sinceISO}&per_page=1`,
+          `${GITHUB_API_BASE}/repos/${repo.owner.login}/${repo.name}/commits?since=${sinceISO}&per_page=1`,
           {
             headers: {
               "User-Agent": "Gitcon",
@@ -1280,7 +1284,7 @@ export async function fetchUserPrivateRepos(
     let page = 1;
     while (page <= 5) {
       const res = await revineFetch(
-        `https://api.github.com/user/repos?per_page=100&sort=updated&type=all&page=${page}`,
+        `${GITHUB_API_BASE}/user/repos?per_page=100&sort=updated&type=all&page=${page}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -1305,7 +1309,7 @@ export async function fetchUserPrivateRepos(
         let count = 0;
         try {
           const resCommits = await fetch(
-            `https://api.github.com/repos/${repo.owner.login}/${repo.name}/commits?author=${username}${sinceParam}&per_page=1`,
+            `${GITHUB_API_BASE}/repos/${repo.owner.login}/${repo.name}/commits?author=${username}${sinceParam}&per_page=1`,
             {
               headers: {
                 "User-Agent": "Gitcon",
@@ -1329,7 +1333,7 @@ export async function fetchUserPrivateRepos(
           [];
         try {
           const resLangs = await revineFetch(
-            `https://api.github.com/repos/${repo.owner.login}/${repo.name}/languages`,
+            `${GITHUB_API_BASE}/repos/${repo.owner.login}/${repo.name}/languages`,
             {
               headers: {
                 Authorization: `Bearer ${token}`,
