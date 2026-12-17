@@ -62,8 +62,9 @@ export function clearRevineCache() {
   }
 }
 
+const defaultApiOrigin = (import.meta as any).env?.PROD ? "" : "http://localhost:3001";
 export const GITHUB_API_BASE =
-  ((import.meta as any).env?.REVINE_PUBLIC_API_URL || "http://localhost:3001").replace(/\/$/, "") +
+  ((import.meta as any).env?.REVINE_PUBLIC_API_URL || defaultApiOrigin).replace(/\/$/, "") +
   "/api/github";
 
 export function getGithubToken(): string {

@@ -1,0 +1,8 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/github/*"
+  to = "/.netlify/functions/github/:splat"
+  status = 200
